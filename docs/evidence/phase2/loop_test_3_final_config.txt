@@ -1,0 +1,35 @@
+tcp-established
+skip-in-flight
+req id=1 -> 200 0.013432s
+req id=2 -> 200 1.014272s
+[1] 2026-11-14T16:42:18.210Z snap001.tar 1673ms
+req id=3 -> 200 0.008471s
+req id=4 -> 200 1.538434s
+[2] 2026-11-14T16:42:21.140Z snap002.tar 1871ms
+req id=5 -> 200 0.004890s
+req id=6 -> 200 1.389276s
+[3] 2026-11-14T16:42:24.130Z snap003.tar 1738ms
+req id=7 -> 200 0.007417s
+req id=8 -> 200 1.806600s
+[4] 2026-11-14T16:42:27.170Z snap004.tar 2038ms
+req id=9 -> 200 0.015830s
+req id=10 -> 200 1.088034s
+[5] 2026-11-14T16:42:30.900Z snap005.tar 1711ms
+chain complete: 5 checkpoints in /home/omar/container-forensic-llm/artifacts/p2-looptest3
+req id=11 -> 200 0.009658s
+req id=12 -> 200 0.010154s
+req id=13 -> 200 0.011125s
+req id=14 -> 200 0.007649s
+req id=15 -> 200 0.008427s
+req id=16 -> 200 0.010303s
+req id=17 -> 200 0.009101s
+req id=18 -> 200 0.033305s
+req id=19 -> 200 0.008593s
+req id=20 -> 200 0.004665s
+
+=== manifest ===
+{"seq":1,"requested_at":"2026-11-14T16:42:18.210Z","completed_at":"2026-11-14T16:42:19.694Z","duration_ms":1673,"archive":"snap001.tar","bytes":25416192,"sha256":"2467b4f09edf956f878efd16775a843edd0408aeb5ee752145626abed333554d","overrun":false}
+{"seq":2,"requested_at":"2026-11-14T16:42:21.140Z","completed_at":"2026-11-14T16:42:22.885Z","duration_ms":1871,"archive":"snap002.tar","bytes":25417216,"sha256":"323e51b80683ee4aa9baa38b45060db69c003aac0d8e1a81dc775bf2cb6d982b","overrun":false}
+{"seq":3,"requested_at":"2026-11-14T16:42:24.130Z","completed_at":"2026-11-14T16:42:25.751Z","duration_ms":1738,"archive":"snap003.tar","bytes":25417728,"sha256":"42683890d265988a3a17cf142fb4ae9fd15059c373db0fe08793aa13e1933fc3","overrun":false}
+{"seq":4,"requested_at":"2026-11-14T16:42:27.170Z","completed_at":"2026-11-14T16:42:29.550Z","duration_ms":2038,"archive":"snap004.tar","bytes":25417728,"sha256":"b6f6241463b08065169dfcf897743576960fb65e2111e10ab4c337207772742d","overrun":false}
+{"seq":5,"requested_at":"2026-11-14T16:42:30.900Z","completed_at":"2026-11-14T16:42:31.720Z","duration_ms":1711,"archive":"snap005.tar","bytes":25417728,"sha256":"f608a0f50d6b2d7aba8106f267d65ce84ab789b1a54e89e7088b551934f67b06","overrun":false}

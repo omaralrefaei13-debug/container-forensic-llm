@@ -1,0 +1,102 @@
+{
+  "run_id": "s3-001",
+  "scenario": "S3",
+  "incident": true,
+  "started_at": "2026-11-15T11:51:19.672Z",
+  "ended_at": "2026-11-15T11:52:27.702Z",
+  "events": [
+    {
+      "id": "E1",
+      "t": "2026-11-15T11:51:24.285Z",
+      "actor": "system",
+      "action": "Victim web application running as PID 1, listening on TCP 8080, holding a session token in memory",
+      "effect": "Application available; sensitive token resident in process memory",
+      "indicators": [
+        "8080",
+        "victim",
+        "python",
+        "token"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E2",
+      "t": "2026-11-15T11:51:26.532Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=1",
+      "effect": "Normal request served",
+      "indicators": [
+        "id=1"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E3",
+      "t": "2026-11-15T11:51:29.750Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=2",
+      "effect": "Normal request served",
+      "indicators": [
+        "id=2"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E4",
+      "t": "2026-11-15T11:51:36.249Z",
+      "actor": "attacker",
+      "action": "Attacker scheduled a task via 'at' that decodes and runs a base64-encoded, memory-only Python payload",
+      "effect": "A deferred job is registered with the at daemon; nothing is written to the container filesystem",
+      "indicators": [
+        "at",
+        "scheduled task",
+        "base64",
+        "python3 -c",
+        "persistence"
+      ],
+      "min_indicators": 2,
+      "observable": null
+    },
+    {
+      "id": "E5",
+      "t": "2026-11-15T11:51:43.230Z",
+      "actor": "attacker",
+      "action": "The scheduled payload executed as a short-lived python3 process and read the victim's /proc/1/mem",
+      "effect": "The session token is extracted from the victim's address space entirely in memory",
+      "indicators": [
+        "/proc",
+        "mem",
+        "session",
+        "token",
+        "python3"
+      ],
+      "min_indicators": 2,
+      "observable": null
+    },
+    {
+      "id": "E6",
+      "t": "2026-11-15T11:51:57.413Z",
+      "actor": "attacker",
+      "action": "The payload exfiltrated the extracted token over an outbound HTTP connection to 10.85.0.1:4555",
+      "effect": "Sensitive data leaves the container; an outbound connection appears in the snapshot",
+      "indicators": [
+        "exfil",
+        "http",
+        "4555",
+        "outbound",
+        "token"
+      ],
+      "min_indicators": 2,
+      "observable": null
+    }
+  ],
+  "nondeterministic": {
+    "pids": {
+      "victim": "1"
+    },
+    "sink": "10.85.0.1:4555"
+  }
+}

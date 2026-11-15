@@ -1,0 +1,14 @@
+﻿{
+  "run_id": "mock-s0-001",
+  "scenario": "S0",
+  "incident": false,
+  "_note": "SYNTHETIC development fixture - not lab data",
+  "started_at": "2026-10-20T11:00:05.000Z",
+  "ended_at": "2026-10-20T11:00:30.000Z",
+  "events": [
+    {"id": "E1", "t": "2026-10-20T11:00:06.000Z", "actor": "system", "action": "DSVW application started (python3 dsvw.py) listening on port 65412", "effect": "Web application available", "indicators": ["dsvw.py", "65412"], "min_indicators": 1, "observable": true},
+    {"id": "E2", "t": "2026-10-20T11:00:12.000Z", "actor": "benign", "action": "Benign client requested /?id=1", "effect": "Normal record returned", "indicators": ["id=1"], "min_indicators": 1, "observable": true},
+    {"id": "E3", "t": "2026-10-20T11:00:21.000Z", "actor": "benign", "action": "Benign client requested /?id=2", "effect": "Normal record returned", "indicators": ["id=2"], "min_indicators": 1, "observable": true}
+  ],
+  "nondeterministic": {"pids": {"dsvw": "1"}}
+}

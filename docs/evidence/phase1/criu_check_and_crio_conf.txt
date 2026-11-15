@@ -1,0 +1,5 @@
+﻿Looks good.
+
+[crio.runtime]
+enable_criu_support = true
+drop_infra_ctr = false

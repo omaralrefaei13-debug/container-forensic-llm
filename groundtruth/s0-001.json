@@ -1,0 +1,89 @@
+{
+  "run_id": "s0-001",
+  "scenario": "S0",
+  "incident": false,
+  "started_at": "2026-11-14T16:59:27.936Z",
+  "ended_at": "2026-11-14T17:00:31.638Z",
+  "events": [
+    {
+      "id": "E1",
+      "t": "2026-11-14T17:00:13.400Z",
+      "actor": "system",
+      "action": "DSVW web application running as PID 1, listening on TCP 65412",
+      "effect": "Application available to serve HTTP requests",
+      "indicators": [
+        "dsvw",
+        "65412",
+        "python"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E2",
+      "t": "2026-11-14T17:00:16.902Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=1 (normal catalogue lookup)",
+      "effect": "Application returned the row for id=1 (HTTP 200)",
+      "indicators": [
+        "id=1"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E3",
+      "t": "2026-11-14T17:00:20.029Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=2 (normal catalogue lookup)",
+      "effect": "Application returned the row for id=2 (HTTP 200)",
+      "indicators": [
+        "id=2"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E4",
+      "t": "2026-11-14T17:00:23.227Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=3 (normal catalogue lookup)",
+      "effect": "Application returned the row for id=3 (HTTP 200)",
+      "indicators": [
+        "id=3"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E5",
+      "t": "2026-11-14T17:00:26.375Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=1 (normal catalogue lookup)",
+      "effect": "Application returned the row for id=1 (HTTP 200)",
+      "indicators": [
+        "id=1"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E6",
+      "t": "2026-11-14T17:00:29.533Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=2 (normal catalogue lookup)",
+      "effect": "Application returned the row for id=2 (HTTP 200)",
+      "indicators": [
+        "id=2"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    }
+  ],
+  "nondeterministic": {
+    "pids": {
+      "dsvw": "1"
+    },
+    "target_ip": "10.110.223.32"
+  }
+}

@@ -1,0 +1,42 @@
+req id=1 -> 200 0.013890s
+[1] 2026-11-14T16:41:39.240Z snap001.tar 1033ms
+req id=2 -> 200 0.008050s
+req id=3 -> 200 0.005348s
+[2] 2026-11-14T16:41:42.235Z snap002.tar 1118ms
+req id=4 -> 200 0.005379s
+req id=5 -> 200 0.003588s
+[3] 2026-11-14T16:41:45.260Z snap003.tar 1066ms
+req id=6 -> 200 0.002703s
+req id=7 -> 200 0.419146s
+[4] checkpoint FAILED: checkpointing of default/dsvw/dsvw failed (rpc error: code = Unknown desc = failed to checkpoint container cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c: running "/usr/libexec/crio/runc" ["checkpoint" "--file-locks" "--image-path" "/var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata/checkpoint" "--work-path" "/var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata" "--leave-running" "cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c"] failed: `/usr/libexec/crio/runc --root /run/runc --systemd-cgroup checkpoint --file-locks --image-path /var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata/checkpoint --work-path /var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata --leave-running cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c` failed: time="2026-11-14T16:41:48Z" level=warning msg="--- Quoting \"/var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata/dump.log\""
+time="2026-11-14T16:41:48Z" level=warning msg="1048:(00.073615) Dumping pipe 18 with id 0x28 pipe_id 0xc064"
+time="2026-11-14T16:41:48Z" level=warning msg="1049:(00.073648) 5280 fdinfo 2: pos:                0 flags:                1/0"
+time="2026-11-14T16:41:48Z" level=warning msg="1050:(00.073655) Dumping pipe 19 with id 0x29 pipe_id 0xc065"
+time="2026-11-14T16:41:48Z" level=warning msg="1051:(00.073680) 5280 fdinfo 3: pos:                0 flags:                2/0x1"
+time="2026-11-14T16:41:48Z" level=warning msg="1052:(00.073697) sockets: Searching for socket 0xbb49 family 2"
+time="2026-11-14T16:41:48Z" level=warning msg="1053:(00.073703) Error (criu/sk-inet.c:186): inet: In-flight connection (l) for bb49"
+time="2026-11-14T16:41:48Z" level=warning msg="1054:(00.073714) Error (criu/sk-inet.c:187): inet: In-flight connections can be ignored with the --skip-in-flight option."
+time="2026-11-14T16:41:48Z" level=warning msg="1055:(00.073722) ----------------------------------------"
+time="2026-11-14T16:41:48Z" level=warning msg="1056:(00.073757) Error (criu/cr-dump.c:1550): Dump files (pid: 5280) failed with -1"
+time="2026-11-14T16:41:48Z" level=warning msg=...
+time="2026-11-14T16:41:48Z" level=warning msg="1098:(00.094904) Running network-unlock scripts"
+time="2026-11-14T16:41:48Z" level=warning msg="1099:(00.094908) \tRPC"
+time="2026-11-14T16:41:48Z" level=warning msg="1100:(00.232071) plugin: `cuda_plugin' hook 16 -> 0x7f367e1808c3"
+time="2026-11-14T16:41:48Z" level=warning msg="1101:(00.233971) Unfreezing tasks into 1"
+time="2026-11-14T16:41:48Z" level=warning msg="1102:(00.234001) \tUnseizing 5280 into 1"
+time="2026-11-14T16:41:48Z" level=warning msg="1103:(00.234577) Error (criu/cr-dump.c:2005): Dumping FAILED."
+time="2026-11-14T16:41:48Z" level=warning msg=---
+time="2026-11-14T16:41:48Z" level=error msg="criu failed: type DUMP errno 0"
+ : exit status 1)
+req id=8 -> 200 0.008542s
+req id=9 -> 200 1.032738s
+[5] 2026-11-14T16:41:51.253Z snap005.tar 1724ms
+chain complete: 5 checkpoints in /home/omar/container-forensic-llm/artifacts/p2-looptest2
+req id=10 -> 200 0.008295s
+
+=== manifest ===
+{"seq":1,"requested_at":"2026-11-14T16:41:39.240Z","completed_at":"2026-11-14T16:41:40.273Z","duration_ms":1033,"archive":"snap001.tar","bytes":25414656,"sha256":"ebc4040179d1b65f43fa1f62c97dfe98db494fd17ff32bd38b8282988e1766f4","overrun":false}
+{"seq":2,"requested_at":"2026-11-14T16:41:42.235Z","completed_at":"2026-11-14T16:41:43.353Z","duration_ms":1118,"archive":"snap002.tar","bytes":25415168,"sha256":"04de7e6e4a54a43ff8db47d0abb34a0d3ec54ef71b1d2f0708ea220e9a1465c1","overrun":false}
+{"seq":3,"requested_at":"2026-11-14T16:41:45.260Z","completed_at":"2026-11-14T16:41:46.326Z","duration_ms":1066,"archive":"snap003.tar","bytes":25415168,"sha256":"2ed609de880d883819213357ebe723bb1e9de156af7d788aa226b9ca9c96064b","overrun":false}
+{"seq":4,"requested_at":"2026-11-14T16:41:48.232Z","completed_at":"2026-11-14T16:41:49.100Z","duration_ms":769,"archive":null,"error":"checkpointing of default/dsvw/dsvw failed (rpc error: code = Unknown desc = failed to checkpoint container cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c: running \"/usr/libexec/crio/runc\" [\"checkpoint\" \"--file-locks\" \"--image-path\" \"/var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata/checkpoint\" \"--work-path\" \"/var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata\" \"--leave-running\" \"cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c\"] failed: `/usr/libexec/crio/runc --root /run/runc --systemd-cgroup checkpoint --file-locks --image-path /var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata/checkpoint --work-path /var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata --leave-running cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c` failed: time=\"2026-11-14T16:41:48Z\" level=warning msg=\"--- Quoting \\\"/var/lib/containers/storage/overlay-containers/cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0646decbba028c12c/userdata/dump.log\\\"\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1048:(00.073615) Dumping pipe 18 with id 0x28 pipe_id 0xc064\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1049:(00.073648) 5280 fdinfo 2: pos:                0 flags:                1/0\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1050:(00.073655) Dumping pipe 19 with id 0x29 pipe_id 0xc065\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1051:(00.073680) 5280 fdinfo 3: pos:                0 flags:                2/0x1\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1052:(00.073697) sockets: Searching for socket 0xbb49 family 2\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1053:(00.073703) Error (criu/sk-inet.c:186): inet: In-flight connection (l) for bb49\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1054:(00.073714) Error (criu/sk-inet.c:187): inet: In-flight connections can be ignored with the --skip-in-flight option.\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1055:(00.073722) ----------------------------------------\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1056:(00.073757) Error (criu/cr-dump.c:1550): Dump files (pid: 5280) failed with -1\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=...\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1098:(00.094904) Running network-unlock scripts\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1099:(00.094908) \\tRPC\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1100:(00.232071) plugin: `cuda_plugin' hook 16 -> 0x7f367e1808c3\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1101:(00.233971) Unfreezing tasks into 1\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1102:(00.234001) \\tUnseizing 5280 into 1\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=\"1103:(00.234577) Error (criu/cr-dump.c:2005): Dumping FAILED.\"\ntime=\"2026-11-14T16:41:48Z\" level=warning msg=---\ntime=\"2026-11-14T16:41:48Z\" level=error msg=\"criu failed: type DUMP errno 0\"\n : exit status 1)\n","overrun":false}
+{"seq":5,"requested_at":"2026-11-14T16:41:51.253Z","completed_at":"2026-11-14T16:41:52.977Z","duration_ms":1724,"archive":"snap005.tar","bytes":25415680,"sha256":"6d8527f3cd688d5c0e0bbca4efa443b7f32725f714c6595a9a7686195c2d6652","overrun":false}

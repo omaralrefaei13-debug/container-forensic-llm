@@ -1,0 +1,415 @@
+﻿
+=== kernel prerequisites ===
+sysctl: setting key "net.ipv4.conf.all.accept_source_route": Invalid argument
+sysctl: setting key "net.ipv4.conf.all.promote_secondaries": Invalid argument
+
+=== apt repositories ===
+Hit:1 http://sa.archive.ubuntu.com/ubuntu jammy InRelease
+Hit:2 http://sa.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:3 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:4 http://sa.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+ca-certificates is already the newest version (20260816ubuntu0.22.04.2).
+ca-certificates set to manually installed.
+curl is already the newest version (7.81.0-1ubuntu1.30).
+curl set to manually installed.
+git is already the newest version (1:2.34.1-1ubuntu1.18).
+git set to manually installed.
+gpg is already the newest version (2.2.27-3ubuntu2.5).
+gpg set to manually installed.
+software-properties-common is already the newest version (0.99.22.9).
+software-properties-common set to manually installed.
+The following additional packages will be installed:
+  libjq1 libonig5
+Suggested packages:
+  make-doc
+The following NEW packages will be installed:
+  jq libjq1 libonig5 make
+0 upgraded, 4 newly installed, 0 to remove and 72 not upgraded.
+Need to get 539 kB of archives.
+After this operation, 1,513 kB of additional disk space will be used.
+Get:1 http://sa.archive.ubuntu.com/ubuntu jammy/main amd64 libonig5 amd64 6.9.7.1-2build1 [172 kB]
+Get:2 http://sa.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjq1 amd64 1.6-2.1ubuntu3.2 [135 kB]
+Get:3 http://sa.archive.ubuntu.com/ubuntu jammy-updates/main amd64 jq amd64 1.6-2.1ubuntu3.2 [52.5 kB]
+Get:4 http://sa.archive.ubuntu.com/ubuntu jammy/main amd64 make amd64 4.3-4.1build1 [180 kB]
+Fetched 539 kB in 6s (88.5 kB/s)
+Selecting previously unselected package libonig5:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 75453 files and directories currently installed.)
+Preparing to unpack .../libonig5_6.9.7.1-2build1_amd64.deb ...
+Unpacking libonig5:amd64 (6.9.7.1-2build1) ...
+Selecting previously unselected package libjq1:amd64.
+Preparing to unpack .../libjq1_1.6-2.1ubuntu3.2_amd64.deb ...
+Unpacking libjq1:amd64 (1.6-2.1ubuntu3.2) ...
+Selecting previously unselected package jq.
+Preparing to unpack .../jq_1.6-2.1ubuntu3.2_amd64.deb ...
+Unpacking jq (1.6-2.1ubuntu3.2) ...
+Selecting previously unselected package make.
+Preparing to unpack .../make_4.3-4.1build1_amd64.deb ...
+Unpacking make (4.3-4.1build1) ...
+Setting up make (4.3-4.1build1) ...
+Setting up libonig5:amd64 (6.9.7.1-2build1) ...
+Setting up libjq1:amd64 (1.6-2.1ubuntu3.2) ...
+Setting up jq (1.6-2.1ubuntu3.2) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+NEEDRESTART-VER: 3.5
+NEEDRESTART-KCUR: 5.15.0-203-generic
+NEEDRESTART-KEXP: 5.15.0-203-generic
+NEEDRESTART-KSTA: 1
+Hit:1 http://sa.archive.ubuntu.com/ubuntu jammy InRelease
+Hit:2 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Get:3 https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.32/deb  InRelease [1,547 B]
+Hit:4 http://sa.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Get:5 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy InRelease [18.0 kB]
+Hit:6 http://sa.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Get:8 https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.32/deb  Packages [5,915 B]
+Get:7 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  InRelease [1,233 B]
+Get:9 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy/main amd64 Packages [648 B]
+Get:10 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy/main Translation-en [208 B]
+Get:11 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  Packages [18.6 kB]
+Fetched 46.2 kB in 3s (15.9 kB/s)
+Reading package lists...
+Repository: 'deb https://ppa.launchpadcontent.net/criu/ppa/ubuntu/ jammy main'
+More info: https://launchpad.net/~criu/+archive/ubuntu/ppa
+Adding repository.
+Adding deb entry to /etc/apt/sources.list.d/criu-ubuntu-ppa-jammy.list
+Adding disabled deb-src entry to /etc/apt/sources.list.d/criu-ubuntu-ppa-jammy.list
+Adding key to /etc/apt/trusted.gpg.d/criu-ubuntu-ppa.gpg with fingerprint 4E2A48715C45AEEC077B48169B29EEC9246B6CE2
+Hit:1 http://sa.archive.ubuntu.com/ubuntu jammy InRelease
+Hit:2 https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.32/deb  InRelease
+Hit:3 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy InRelease
+Hit:4 http://sa.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:5 http://sa.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Hit:6 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  InRelease
+Hit:7 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Reading package lists...
+
+=== install CRI-O, Kubernetes, CRIU ===
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  cri-tools kubernetes-cni libnet1 libprotobuf-c1 libprotobuf23 python3-lz4
+  python3-protobuf
+The following NEW packages will be installed:
+  cri-o cri-tools criu kubeadm kubectl kubelet kubernetes-cni libnet1
+  libprotobuf-c1 libprotobuf23 python3-lz4 python3-protobuf
+0 upgraded, 12 newly installed, 0 to remove and 72 not upgraded.
+Need to get 123 MB of archives.
+After this operation, 460 MB of additional disk space will be used.
+Get:1 http://sa.archive.ubuntu.com/ubuntu jammy/universe amd64 python3-lz4 amd64 3.1.3+dfsg-1build3 [33.3 kB]
+Get:3 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy/main amd64 criu amd64 4.3-1ppa1.22.04 [869 kB]
+Get:4 http://sa.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libprotobuf23 amd64 3.12.4-1ubuntu7.22.04.6 [877 kB]
+Get:5 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  cri-tools 1.32.0-1.1 [16.3 MB]
+Get:2 https://opensuse.mirror.liquidtelecom.com/repositories/isv%3A/cri-o%3A/stable%3A/v1.32/deb  cri-o 1.32.13-1.1 [27.8 MB]
+Get:10 http://sa.archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-protobuf amd64 3.12.4-1ubuntu7.22.04.6 [359 kB]
+Get:11 http://sa.archive.ubuntu.com/ubuntu jammy/main amd64 libnet1 amd64 1.1.6+dfsg-3.1build3 [46.9 kB]
+Get:12 http://sa.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libprotobuf-c1 amd64 1.3.3-1ubuntu2.1 [20.3 kB]
+Get:6 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  kubeadm 1.32.13-1.1 [12.3 MB]
+Get:7 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  kubectl 1.32.13-1.1 [11.4 MB]
+Get:8 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  kubernetes-cni 1.6.0-1.1 [37.8 MB]
+Get:9 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  kubelet 1.32.13-1.1 [15.3 MB]
+Fetched 123 MB in 51s (2,426 kB/s)
+Selecting previously unselected package cri-o.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 75488 files and directories currently installed.)
+Preparing to unpack .../00-cri-o_1.32.13-1.1_amd64.deb ...
+Unpacking cri-o (1.32.13-1.1) ...
+Selecting previously unselected package cri-tools.
+Preparing to unpack .../01-cri-tools_1.32.0-1.1_amd64.deb ...
+Unpacking cri-tools (1.32.0-1.1) ...
+Selecting previously unselected package python3-lz4.
+Preparing to unpack .../02-python3-lz4_3.1.3+dfsg-1build3_amd64.deb ...
+Unpacking python3-lz4 (3.1.3+dfsg-1build3) ...
+Selecting previously unselected package libprotobuf23:amd64.
+Preparing to unpack .../03-libprotobuf23_3.12.4-1ubuntu7.22.04.6_amd64.deb ...
+Unpacking libprotobuf23:amd64 (3.12.4-1ubuntu7.22.04.6) ...
+Selecting previously unselected package python3-protobuf.
+Preparing to unpack .../04-python3-protobuf_3.12.4-1ubuntu7.22.04.6_amd64.deb ...
+Unpacking python3-protobuf (3.12.4-1ubuntu7.22.04.6) ...
+Selecting previously unselected package libnet1:amd64.
+Preparing to unpack .../05-libnet1_1.1.6+dfsg-3.1build3_amd64.deb ...
+Unpacking libnet1:amd64 (1.1.6+dfsg-3.1build3) ...
+Selecting previously unselected package libprotobuf-c1:amd64.
+Preparing to unpack .../06-libprotobuf-c1_1.3.3-1ubuntu2.1_amd64.deb ...
+Unpacking libprotobuf-c1:amd64 (1.3.3-1ubuntu2.1) ...
+Selecting previously unselected package criu.
+Preparing to unpack .../07-criu_4.3-1ppa1.22.04_amd64.deb ...
+Unpacking criu (4.3-1ppa1.22.04) ...
+Selecting previously unselected package kubeadm.
+Preparing to unpack .../08-kubeadm_1.32.13-1.1_amd64.deb ...
+Unpacking kubeadm (1.32.13-1.1) ...
+Selecting previously unselected package kubectl.
+Preparing to unpack .../09-kubectl_1.32.13-1.1_amd64.deb ...
+Unpacking kubectl (1.32.13-1.1) ...
+Selecting previously unselected package kubernetes-cni.
+Preparing to unpack .../10-kubernetes-cni_1.6.0-1.1_amd64.deb ...
+Unpacking kubernetes-cni (1.6.0-1.1) ...
+Selecting previously unselected package kubelet.
+Preparing to unpack .../11-kubelet_1.32.13-1.1_amd64.deb ...
+Unpacking kubelet (1.32.13-1.1) ...
+Setting up python3-lz4 (3.1.3+dfsg-1build3) ...
+Setting up libprotobuf23:amd64 (3.12.4-1ubuntu7.22.04.6) ...
+Setting up libnet1:amd64 (1.1.6+dfsg-3.1build3) ...
+Setting up libprotobuf-c1:amd64 (1.3.3-1ubuntu2.1) ...
+Setting up cri-o (1.32.13-1.1) ...
+Setting up kubectl (1.32.13-1.1) ...
+Setting up cri-tools (1.32.0-1.1) ...
+Setting up python3-protobuf (3.12.4-1ubuntu7.22.04.6) ...
+Setting up kubernetes-cni (1.6.0-1.1) ...
+Setting up kubeadm (1.32.13-1.1) ...
+Setting up criu (4.3-1ppa1.22.04) ...
+Setting up kubelet (1.32.13-1.1) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+NEEDRESTART-VER: 3.5
+NEEDRESTART-KCUR: 5.15.0-203-generic
+NEEDRESTART-KEXP: 5.15.0-203-generic
+NEEDRESTART-KSTA: 1
+cri-o set on hold.
+kubelet set on hold.
+kubeadm set on hold.
+kubectl set on hold.
+criu set on hold.
+
+=== enable CRIU support in CRI-O ===
+
+=== build checkpointctl v1.7.0 ===
+Note: switching to '0950288bc8adef26c4d9bfb160568a567f8a8695'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+go: downloading go1.26.0 (linux/amd64)
+
+=== kubeadm init (single node) ===
+I1114 12:27:05.854895    6489 version.go:261] remote version is much newer: v1.37.2; falling back to: stable-1.32
+[init] Using Kubernetes version: v1.32.13
+[preflight] Running pre-flight checks
+[preflight] Pulling images required for setting up a Kubernetes cluster
+[preflight] This might take a minute or two, depending on the speed of your internet connection
+[preflight] You can also perform this action beforehand using 'kubeadm config images pull'
+[certs] Using certificateDir folder "/etc/kubernetes/pki"
+[certs] Generating "ca" certificate and key
+[certs] Generating "apiserver" certificate and key
+[certs] apiserver serving cert is signed for DNS names [kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local thesis-lab] and IPs [10.96.0.1 10.0.2.15]
+[certs] Generating "apiserver-kubelet-client" certificate and key
+[certs] Generating "front-proxy-ca" certificate and key
+[certs] Generating "front-proxy-client" certificate and key
+[certs] Generating "etcd/ca" certificate and key
+[certs] Generating "etcd/server" certificate and key
+[certs] etcd/server serving cert is signed for DNS names [localhost thesis-lab] and IPs [10.0.2.15 127.0.0.1 ::1]
+[certs] Generating "etcd/peer" certificate and key
+[certs] etcd/peer serving cert is signed for DNS names [localhost thesis-lab] and IPs [10.0.2.15 127.0.0.1 ::1]
+[certs] Generating "etcd/healthcheck-client" certificate and key
+[certs] Generating "apiserver-etcd-client" certificate and key
+[certs] Generating "sa" key and public key
+[kubeconfig] Using kubeconfig folder "/etc/kubernetes"
+[kubeconfig] Writing "admin.conf" kubeconfig file
+[kubeconfig] Writing "super-admin.conf" kubeconfig file
+[kubeconfig] Writing "kubelet.conf" kubeconfig file
+[kubeconfig] Writing "controller-manager.conf" kubeconfig file
+[kubeconfig] Writing "scheduler.conf" kubeconfig file
+[etcd] Creating static Pod manifest for local etcd in "/etc/kubernetes/manifests"
+[control-plane] Using manifest folder "/etc/kubernetes/manifests"
+[control-plane] Creating static Pod manifest for "kube-apiserver"
+[control-plane] Creating static Pod manifest for "kube-controller-manager"
+[control-plane] Creating static Pod manifest for "kube-scheduler"
+[kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+[kubelet-start] Starting the kubelet
+[wait-control-plane] Waiting for the kubelet to boot up the control plane as static Pods from directory "/etc/kubernetes/manifests"
+[kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
+[kubelet-check] The kubelet is healthy after 1.036185701s
+[api-check] Waiting for a healthy API server. This can take up to 4m0s
+[api-check] The API server is healthy after 13.510842073s
+[upload-config] Storing the configuration used in ConfigMap "kubeadm-config" in the "kube-system" Namespace
+[kubelet] Creating a ConfigMap "kubelet-config" in namespace kube-system with the configuration for the kubelets in the cluster
+[upload-certs] Skipping phase. Please see --upload-certs
+[mark-control-plane] Marking the node thesis-lab as control-plane by adding the labels: [node-role.kubernetes.io/control-plane node.kubernetes.io/exclude-from-external-load-balancers]
+[mark-control-plane] Marking the node thesis-lab as control-plane by adding the taints [node-role.kubernetes.io/control-plane:NoSchedule]
+[bootstrap-token] Using token: 95l1em.lqu6yuxwous2j2i8
+[bootstrap-token] Configuring bootstrap tokens, cluster-info ConfigMap, RBAC Roles
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to get nodes
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to post CSRs in order for nodes to get long term certificate credentials
+[bootstrap-token] Configured RBAC rules to allow the csrapprover controller automatically approve CSRs from a Node Bootstrap Token
+[bootstrap-token] Configured RBAC rules to allow certificate rotation for all node client certificates in the cluster
+[bootstrap-token] Creating the "cluster-info" ConfigMap in the "kube-public" namespace
+[kubelet-finalize] Updating "/etc/kubernetes/kubelet.conf" to point to a rotatable kubelet client certificate and key
+[addons] Applied essential addon: CoreDNS
+[addons] Applied essential addon: kube-proxy
+
+Your Kubernetes control-plane has initialized successfully!
+
+To start using your cluster, you need to run the following as a regular user:
+
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Alternatively, if you are the root user, you can run:
+
+  export KUBECONFIG=/etc/kubernetes/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+Then you can join any number of worker nodes by running the following on each as root:
+
+kubeadm join 10.0.2.15:6443 --token 95l1em.lqu6yuxwous2j2i8 \
+	--discovery-token-ca-cert-hash sha256:805191ac335871f422c890bc6fcb6bcd6d102df760d9023615f6fcfc02ca877b 
+node/thesis-lab untainted
+error: timed out waiting for the condition on nodes/thesis-lab
+=== second run (after CNI fix) ===
+
+=== kernel prerequisites ===
+sysctl: setting key "net.ipv4.conf.all.accept_source_route": Invalid argument
+sysctl: setting key "net.ipv4.conf.all.promote_secondaries": Invalid argument
+
+=== apt repositories ===
+Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:2 http://sa.archive.ubuntu.com/ubuntu jammy InRelease
+Hit:3 http://sa.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:4 http://sa.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Hit:5 https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.32/deb  InRelease
+Hit:6 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy InRelease
+Hit:7 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+make is already the newest version (4.3-4.1build1).
+ca-certificates is already the newest version (20260816ubuntu0.22.04.2).
+curl is already the newest version (7.81.0-1ubuntu1.30).
+git is already the newest version (1:2.34.1-1ubuntu1.18).
+gpg is already the newest version (2.2.27-3ubuntu2.5).
+jq is already the newest version (1.6-2.1ubuntu3.2).
+software-properties-common is already the newest version (0.99.22.9).
+0 upgraded, 0 newly installed, 0 to remove and 72 not upgraded.
+Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:3 http://sa.archive.ubuntu.com/ubuntu jammy InRelease
+Hit:4 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy InRelease
+Hit:5 http://sa.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:6 https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.32/deb  InRelease
+Hit:7 http://sa.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Hit:2 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  InRelease
+Reading package lists...
+Repository: 'deb https://ppa.launchpadcontent.net/criu/ppa/ubuntu/ jammy main'
+More info: https://launchpad.net/~criu/+archive/ubuntu/ppa
+Adding repository.
+Found existing deb entry in /etc/apt/sources.list.d/criu-ubuntu-ppa-jammy.list
+Adding deb entry to /etc/apt/sources.list.d/criu-ubuntu-ppa-jammy.list
+Found existing deb-src entry in /etc/apt/sources.list.d/criu-ubuntu-ppa-jammy.list
+Adding disabled deb-src entry to /etc/apt/sources.list.d/criu-ubuntu-ppa-jammy.list
+Adding key to /etc/apt/trusted.gpg.d/criu-ubuntu-ppa.gpg with fingerprint 4E2A48715C45AEEC077B48169B29EEC9246B6CE2
+Hit:1 http://sa.archive.ubuntu.com/ubuntu jammy InRelease
+Hit:2 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:3 http://sa.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:4 https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.32/deb  InRelease
+Hit:5 http://sa.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Hit:6 https://ppa.launchpadcontent.net/criu/ppa/ubuntu jammy InRelease
+Hit:7 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.32/deb  InRelease
+Reading package lists...
+
+=== install CRI-O, Kubernetes, CRIU ===
+Reading package lists...
+Building dependency tree...
+Reading state information...
+cri-o is already the newest version (1.32.13-1.1).
+criu is already the newest version (4.3-1ppa1.22.04).
+kubeadm is already the newest version (1.32.13-1.1).
+kubectl is already the newest version (1.32.13-1.1).
+kubelet is already the newest version (1.32.13-1.1).
+0 upgraded, 0 newly installed, 0 to remove and 72 not upgraded.
+cri-o was already set on hold.
+kubelet was already set on hold.
+kubeadm was already set on hold.
+kubectl was already set on hold.
+criu was already set on hold.
+
+=== enable CRIU support in CRI-O ===
+
+=== build checkpointctl v1.7.0 ===
+Note: switching to '0950288bc8adef26c4d9bfb160568a567f8a8695'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+
+=== kubeadm init (single node) ===
+node/thesis-lab condition met
+
+=== done ===
+Warn  (criu/kerndat.c:1638): CRIU was built without libnftables support
+Error (criu/util.c:1624): Unable to create the binfmt_misc file system: Operation not permitted
+Looks good.
+criu check: OK

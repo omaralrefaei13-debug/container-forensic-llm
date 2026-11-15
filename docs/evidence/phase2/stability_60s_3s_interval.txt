@@ -1,0 +1,56 @@
+[1] 2026-11-14T16:42:54.375Z snap001.tar 1475ms
+[2] 2026-11-14T16:42:57.389Z snap002.tar 1168ms
+[3] 2026-11-14T16:43:00.387Z snap003.tar 1404ms
+[4] 2026-11-14T16:43:03.385Z snap004.tar 1679ms
+[5] 2026-11-14T16:43:06.392Z snap005.tar 1484ms
+[6] 2026-11-14T16:43:09.380Z snap006.tar 1256ms
+[7] 2026-11-14T16:43:12.389Z snap007.tar 1458ms
+[8] 2026-11-14T16:43:15.380Z snap008.tar 1389ms
+[9] 2026-11-14T16:43:18.380Z snap009.tar 1520ms
+[10] 2026-11-14T16:43:21.386Z snap010.tar 1392ms
+[11] 2026-11-14T16:43:24.391Z snap011.tar 1725ms
+[12] 2026-11-14T16:43:27.405Z snap012.tar 1572ms
+[13] 2026-11-14T16:43:30.382Z snap013.tar 1651ms
+[14] 2026-11-14T16:43:33.385Z snap014.tar 1534ms
+[15] 2026-11-14T16:43:36.437Z snap015.tar 1791ms
+[16] 2026-11-14T16:43:39.392Z snap016.tar 1833ms
+[17] 2026-11-14T16:43:42.383Z snap017.tar 1348ms
+[18] 2026-11-14T16:43:45.392Z snap018.tar 1601ms
+[19] 2026-11-14T16:43:48.396Z snap019.tar 1445ms
+[20] 2026-11-14T16:43:51.374Z snap020.tar 1663ms
+chain complete: 20 checkpoints in /home/omar/container-forensic-llm/artifacts/p2-stability
+traffic: 60 requests sent
+
+=== manifest ===
+{"seq":1,"requested_at":"2026-11-14T16:42:54.375Z","completed_at":"2026-11-14T16:42:55.850Z","duration_ms":1475,"archive":"snap001.tar","bytes":25419776,"sha256":"d31de9914db2d4a707396c588d640ee829b740b53c230a06049b43eed3f11ce1","overrun":false}
+{"seq":2,"requested_at":"2026-11-14T16:42:57.389Z","completed_at":"2026-11-14T16:42:58.557Z","duration_ms":1168,"archive":"snap002.tar","bytes":25420288,"sha256":"c98c8e8939288a44f28c2137e1d58b1c3a7155f1996f90c85ab1964bd4fe30b6","overrun":false}
+{"seq":3,"requested_at":"2026-11-14T16:43:00.387Z","completed_at":"2026-11-14T16:43:01.791Z","duration_ms":1404,"archive":"snap003.tar","bytes":25420800,"sha256":"842eaa64203be95cff25f282e4154966e6d830acb7b2a979b413031692bb6160","overrun":false}
+{"seq":4,"requested_at":"2026-11-14T16:43:03.385Z","completed_at":"2026-11-14T16:43:05.640Z","duration_ms":1679,"archive":"snap004.tar","bytes":25420800,"sha256":"6bdb6cbbb5340ec5a9146c76b627400f348f3f2aadf57904aee4c91b87bba2a6","overrun":false}
+{"seq":5,"requested_at":"2026-11-14T16:43:06.392Z","completed_at":"2026-11-14T16:43:07.876Z","duration_ms":1484,"archive":"snap005.tar","bytes":25421312,"sha256":"fd55f779a9771e1a18a6501f36c883168010a52aa00e4b9c359d201c6317faf7","overrun":false}
+{"seq":6,"requested_at":"2026-11-14T16:43:09.380Z","completed_at":"2026-11-14T16:43:10.636Z","duration_ms":1256,"archive":"snap006.tar","bytes":25421824,"sha256":"fc7b3a262d8bdca85cf97e2f581e21d442e9a838ed3409964f87f5f2dbeb7650","overrun":false}
+{"seq":7,"requested_at":"2026-11-14T16:43:12.389Z","completed_at":"2026-11-14T16:43:13.847Z","duration_ms":1458,"archive":"snap007.tar","bytes":25421824,"sha256":"55be74b09341f6f5b2c87af54d8705acc72837f77142f0423cd9bedea34dad2f","overrun":false}
+{"seq":8,"requested_at":"2026-11-14T16:43:15.380Z","completed_at":"2026-11-14T16:43:16.769Z","duration_ms":1389,"archive":"snap008.tar","bytes":25422336,"sha256":"314046dd5847fe74c4344a7ed92a303fdfb0a4a37cb77478ce10be914fb052e7","overrun":false}
+{"seq":9,"requested_at":"2026-11-14T16:43:18.380Z","completed_at":"2026-11-14T16:43:19.900Z","duration_ms":1520,"archive":"snap009.tar","bytes":25422848,"sha256":"2c449669d40a990cd169efe09fd14fa458a2053f25967b0203017dfd6c44f37f","overrun":false}
+{"seq":10,"requested_at":"2026-11-14T16:43:21.386Z","completed_at":"2026-11-14T16:43:22.778Z","duration_ms":1392,"archive":"snap010.tar","bytes":25423360,"sha256":"7c393dcdb48c5af0dc5da1a8b996ac1da24437e012c1d55d6b68a2de1ef379d2","overrun":false}
+{"seq":11,"requested_at":"2026-11-14T16:43:24.391Z","completed_at":"2026-11-14T16:43:26.116Z","duration_ms":1725,"archive":"snap011.tar","bytes":25423360,"sha256":"721356f0809e7bab6da72db0686da9aa234e085b388e54ec2cc242d25d53f06d","overrun":false}
+{"seq":12,"requested_at":"2026-11-14T16:43:27.405Z","completed_at":"2026-11-14T16:43:28.977Z","duration_ms":1572,"archive":"snap012.tar","bytes":25423872,"sha256":"0d15b51bb9662de80ef8abb92fd59300de2fdcc829492d96ad55e228e62b8c5b","overrun":false}
+{"seq":13,"requested_at":"2026-11-14T16:43:30.382Z","completed_at":"2026-11-14T16:43:32.330Z","duration_ms":1651,"archive":"snap013.tar","bytes":25424384,"sha256":"8aa4ec2fb790965cdb8afb15fbeded8c2dfebfe944e3d7e731c514fbb23d39f6","overrun":false}
+{"seq":14,"requested_at":"2026-11-14T16:43:33.385Z","completed_at":"2026-11-14T16:43:34.919Z","duration_ms":1534,"archive":"snap014.tar","bytes":25424384,"sha256":"36af78a546ae2146c391db6c7d1dbc472ff903d3f39e4c686abaf0e842c28f8a","overrun":false}
+{"seq":15,"requested_at":"2026-11-14T16:43:36.437Z","completed_at":"2026-11-14T16:43:38.228Z","duration_ms":1791,"archive":"snap015.tar","bytes":25424896,"sha256":"cfe78e1943e796d176fa38042f850acd3fe0e5d06d042009a5b37c84def0527a","overrun":false}
+{"seq":16,"requested_at":"2026-11-14T16:43:39.392Z","completed_at":"2026-11-14T16:43:41.225Z","duration_ms":1833,"archive":"snap016.tar","bytes":25425408,"sha256":"b83cd748e48332e05095b894b091ffaf7b5f30c49d543c4c4cb74bbb191d1f8b","overrun":false}
+{"seq":17,"requested_at":"2026-11-14T16:43:42.383Z","completed_at":"2026-11-14T16:43:43.731Z","duration_ms":1348,"archive":"snap017.tar","bytes":25425408,"sha256":"c804a25309b0711d3525c9a6111e5d7e9e655cb1b0487b5c2c8d2841445d86ed","overrun":false}
+{"seq":18,"requested_at":"2026-11-14T16:43:45.392Z","completed_at":"2026-11-14T16:43:46.993Z","duration_ms":1601,"archive":"snap018.tar","bytes":25425920,"sha256":"c12f6d04dbb57ce6a8377648bfd5ce8870558217db3477bf040a63d070ff5f47","overrun":false}
+{"seq":19,"requested_at":"2026-11-14T16:43:48.396Z","completed_at":"2026-11-14T16:43:49.841Z","duration_ms":1445,"archive":"snap019.tar","bytes":25426432,"sha256":"5786229c92c5b912da642002390e7094ee491be0139eed4572783b21c5a9b055","overrun":false}
+{"seq":20,"requested_at":"2026-11-14T16:43:51.374Z","completed_at":"2026-11-14T16:43:53.370Z","duration_ms":1663,"archive":"snap020.tar","bytes":25426432,"sha256":"9fc796f88c30fae1e57145d64a5512a5baae8895e9fc712b7b7c131b54471036","overrun":false}
+
+=== summary ===
+{
+  "checkpoints": 20,
+  "ok": 20,
+  "failed": 0,
+  "overruns": 0,
+  "duration_ms_mean": 1519,
+  "duration_ms_max": 1833,
+  "mb_each": 24
+}
+485M	/home/omar/container-forensic-llm/artifacts/p2-stability

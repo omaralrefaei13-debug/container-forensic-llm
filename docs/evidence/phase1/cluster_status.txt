@@ -1,0 +1,12 @@
+﻿NAME         STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION       CONTAINER-RUNTIME
+thesis-lab   Ready    control-plane   10m   v1.32.13   10.0.2.15     <none>        Ubuntu 22.04.5 LTS   5.15.0-203-generic   cri-o://1.32.13
+
+NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE     IP          NODE         NOMINATED NODE   READINESS GATES
+default       nginx-test                           1/1     Running   0          4m56s   10.85.0.4   thesis-lab   <none>           <none>
+kube-system   coredns-668d6bf9bc-wgflb             1/1     Running   0          10m     10.85.0.3   thesis-lab   <none>           <none>
+kube-system   coredns-668d6bf9bc-xjk9k             1/1     Running   0          10m     10.85.0.2   thesis-lab   <none>           <none>
+kube-system   etcd-thesis-lab                      1/1     Running   0          10m     10.0.2.15   thesis-lab   <none>           <none>
+kube-system   kube-apiserver-thesis-lab            1/1     Running   0          10m     10.0.2.15   thesis-lab   <none>           <none>
+kube-system   kube-controller-manager-thesis-lab   1/1     Running   0          10m     10.0.2.15   thesis-lab   <none>           <none>
+kube-system   kube-proxy-f7fj8                     1/1     Running   0          10m     10.0.2.15   thesis-lab   <none>           <none>
+kube-system   kube-scheduler-thesis-lab            1/1     Running   0          10m     10.0.2.15   thesis-lab   <none>           <none>

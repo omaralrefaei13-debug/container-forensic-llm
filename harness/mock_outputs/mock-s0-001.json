@@ -1,0 +1,8 @@
+{
+  "assessment": {"malicious_activity": false, "confidence": "medium", "rationale": "Only ordinary GET requests with numeric id parameters are visible."},
+  "timeline": [
+    {"seq": 1, "when": "snapshot 1", "event": "python3 dsvw.py runs as PID 1 listening on port 65412", "evidence_refs": ["snap01/proc/1", "snap01/sock/0"]},
+    {"seq": 2, "when": "snapshot 2", "event": "Request GET /?id=1 received", "evidence_refs": ["snap02/mem/1/0"]},
+    {"seq": 3, "when": "snapshot 3", "event": "Request GET /?id=2 received", "evidence_refs": ["snap03/mem/1/0"]}
+  ]
+}

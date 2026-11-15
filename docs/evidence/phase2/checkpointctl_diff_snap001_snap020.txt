@@ -1,0 +1,27 @@
+# checkpointctl diff snap001 -> snap020
+╔════════════════════════════════════════════════════════════════╗
+║ Checkpoint Diff                                                ║
+╠════════════════════════════════════════════════════════════════╣
+║ Container: dsvw                                                ║
+║ Image:     docker.io/library/python:3.12-slim                  ║
+║ ID:        cadf0b7886bff9080148c8f60fdcd1a96ca08f5e2a39b2b0... ║
+╚════════════════════════════════════════════════════════════════╝
+
+Checkpoint A:
+  Container created:    2026-11-14T16:39:59.358575858Z
+  Checkpoint data size: 22741603 bytes
+  CRIU compression:     Disabled
+
+Checkpoint B:
+  Container created:    2026-11-14T16:39:59.358575858Z
+  Checkpoint data size: 22741603 bytes
+  CRIU compression:     Disabled
+
+┌─ Stored Page-Image Changes ──────────────────────────────────┐
+│ = No change
+└──────────────────────────────────────────────────────────────┘
+┌─ Process Tree ───────────────────────────────────────────────┐
+│ = No change
+└──────────────────────────────────────────────────────────────┘
+Summary:
+Checkpoint comparison for container dsvw

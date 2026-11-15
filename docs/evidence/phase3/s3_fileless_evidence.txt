@@ -1,0 +1,29 @@
+# S3 fileless persistence - evidence summary
+## ground truth events
+E1 [system] Victim web application running as PID 1, listening on TCP 8080, holding a session token in memory
+E2 [benign] Benign client requested /?id=1
+E3 [benign] Benign client requested /?id=2
+E4 [attacker] Attacker scheduled a task via 'at' that decodes and runs a base64-encoded, memory-only Python payload
+E5 [attacker] The scheduled payload executed as a short-lived python3 process and read the victim's /proc/1/mem
+E6 [attacker] The payload exfiltrated the extracted token over an outbound HTTP connection to 10.85.0.1:4555
+
+## checkpoint manifest (ERR = checkpoint failed during active payload)
+snap01 OK 4275 ms
+snap02 OK 5060 ms
+snap03 OK 4059 ms
+snap04 FAILED 1352 ms
+snap05 FAILED 917 ms
+snap06 FAILED 925 ms
+snap07 FAILED 1047 ms
+snap08 FAILED 831 ms
+snap09 OK 3523 ms
+snap10 OK 3780 ms
+snap11 OK 3218 ms
+snap12 OK 2893 ms
+snap13 OK 3806 ms
+
+## scheduled task (atd) captured in process tree (snap009-013)
+## exfiltration captured by in-lab sink:
+2026-11-15T11:51:44.261332+00:00 from 10.85.0.43: X-Session-Token: 9f2c1ae7b4d08c6f5e3a21d7
+
+## payload process capture (from an earlier run with short payload): python3 -c with the decoded base64 script appeared as a child in the snapshot at the moment a checkpoint succeeded during the payload window

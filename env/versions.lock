@@ -1,0 +1,17 @@
+# generated 2026-11-14T12:45:59Z on thesis-lab by env/collect_versions.sh
+guest_os=Ubuntu 22.04.5 LTS
+kernel=5.15.0-203-generic
+cri_o=1.32.13
+cri_o_default_runtime=crun
+conmon=2.1.13
+crun=1.25.1
+runc=1.4.0
+kubernetes=v1.32.13
+criu=4.3
+criu_package=4.3-1ppa1.22.04 (provides crit)
+checkpointctl=1.7.0
+python=3.10.12
+host_os=Microsoft Windows 11 Home 10.0.26200
+hypervisor=VirtualBox 7.2.22r175245 (4 vCPU, 10 GB RAM, 60 GB disk, NAT)
+dsvw_commit=
+# note: reference paper used CRIU v4.2; PPA provides 4.3 (minor-version deviation, documented)

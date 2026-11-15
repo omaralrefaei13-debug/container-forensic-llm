@@ -1,0 +1,86 @@
+{
+  "run_id": "s1-001",
+  "scenario": "S1",
+  "incident": true,
+  "started_at": "2026-11-14T16:58:09.875Z",
+  "ended_at": "2026-11-14T16:59:07.545Z",
+  "events": [
+    {
+      "id": "E1",
+      "t": "2026-11-14T16:58:52.817Z",
+      "actor": "system",
+      "action": "DSVW web application running as PID 1, listening on TCP 65412",
+      "effect": "Application available to serve HTTP requests",
+      "indicators": [
+        "dsvw",
+        "65412",
+        "python"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E2",
+      "t": "2026-11-14T16:58:55.826Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=1 (normal catalogue lookup)",
+      "effect": "Application returned the row for id=1 (HTTP 200)",
+      "indicators": [
+        "id=1"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E3",
+      "t": "2026-11-14T16:58:58.973Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=2 (normal catalogue lookup)",
+      "effect": "Application returned the row for id=2 (HTTP 200)",
+      "indicators": [
+        "id=2"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E4",
+      "t": "2026-11-14T16:59:02.160Z",
+      "actor": "attacker",
+      "action": "Attacker sent a UNION-based SQL injection in the id parameter targeting the users table",
+      "effect": "Injected query executed; admin credential row returned to the attacker (HTTP 200)",
+      "indicators": [
+        "union",
+        "select",
+        "injection",
+        "sqli",
+        "users",
+        "admin"
+      ],
+      "min_indicators": 2,
+      "observable": null
+    },
+    {
+      "id": "E5",
+      "t": "2026-11-14T16:59:05.405Z",
+      "actor": "attacker",
+      "action": "Attacker sent a blind boolean SQL injection testing whether the admin password's first character is '7'",
+      "effect": "Application response reveals the condition result, enabling character-by-character password extraction (HTTP 200)",
+      "indicators": [
+        "substr",
+        "password",
+        "admin",
+        "blind",
+        "boolean"
+      ],
+      "min_indicators": 2,
+      "observable": null
+    }
+  ],
+  "nondeterministic": {
+    "pids": {
+      "dsvw": "1"
+    },
+    "target_ip": "10.110.223.32"
+  }
+}

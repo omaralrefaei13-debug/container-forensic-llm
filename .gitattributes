@@ -1,0 +1,6 @@
+# Keep Unix line endings on files that run inside the Linux lab VM
+*.sh text eol=lf
+*.py text eol=lf
+*.lock text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf

@@ -1,0 +1,155 @@
+﻿# archive: /var/lib/kubelet/checkpoints/checkpoint-nginx-test_default-nginx-test-2026-11-14T12:45:22Z.tar
+
+Displaying container checkpoint data from /var/lib/kubelet/checkpoints/checkpoint-nginx-test_default-nginx-test-2026-11-14T12:45:22Z.tar
+
+CONTAINER    IMAGE                          ID             RUNTIME   CREATED                          ENGINE   CHKPT SIZE   ROOT FS DIFF SIZE
+---------    -----                          --             -------   -------                          ------   ----------   -----------------
+nginx-test   docker.io/library/nginx:1.27   2d199cf9757c   crun      2026-11-14T12:45:11.687820964Z   CRI-O    8.0 MiB      6.0 KiB
+
+
+Displaying container checkpoint tree view from /var/lib/kubelet/checkpoints/checkpoint-nginx-test_default-nginx-test-2026-11-14T12:45:22Z.tar
+
+nginx-test
+├── Image: docker.io/library/nginx:1.27
+├── ID: 2d199cf9757c254033add54ead7ed3a55089c8f8735d74bfb6670ef265794950
+├── Runtime: crun
+├── Container created: 2026-11-14T12:45:11.687820964Z
+├── Checkpointed: 2026-11-14T12:45:22Z
+├── Engine: CRI-O
+├── IP: 10.85.0.4
+├── CRIU compression: Disabled
+├── Checkpoint data size: 8.0 MiB
+│   └── Memory pages size: 8.0 MiB
+├── Root FS diff size: 6.0 KiB
+└── Process tree
+    └── [1]  nginx
+        ├── Open files
+        │   ├── [REG 0]  /dev/null
+        │   ├── [PIPE 1]  pipe[75072]
+        │   ├── [PIPE 2]  pipe[75073]
+        │   ├── [UNIXSK 3]  unix[75780 (75781) ]
+        │   ├── [PIPE 4]  pipe[75073]
+        │   ├── [PIPE 5]  pipe[75072]
+        │   ├── [INETSK 6]  INETSK.15
+        │   ├── [INETSK 7]  INETSK.16
+        │   ├── [UNIXSK 8]  unix[75781 (75780) ]
+        │   ├── [UNIXSK 9]  unix[75782 (75783) ]
+        │   ├── [UNIXSK 10]  unix[75783 (75782) ]
+        │   ├── [UNIXSK 11]  unix[75784 (75785) ]
+        │   ├── [UNIXSK 12]  unix[75785 (75784) ]
+        │   ├── [UNIXSK 13]  unix[75786 (75787) ]
+        │   ├── [UNIXSK 14]  unix[75787 (75786) ]
+        │   ├── [cwd]  /
+        │   └── [root]  /
+        ├── Open sockets
+        │   ├── [UNIX ()]  @
+        │   ├── [TCP (LISTEN)]  0.0.0.0:80 -> 0.0.0.0:0 (↑ 16.0 KB ↓ 128.0 KB)
+        │   ├── [TCP (LISTEN)]  :::80 -> :::0 (↑ 16.0 KB ↓ 128.0 KB)
+        │   ├── [UNIX ()]  @
+        │   ├── [UNIX ()]  @
+        │   ├── [UNIX ()]  @
+        │   ├── [UNIX ()]  @
+        │   ├── [UNIX ()]  @
+        │   ├── [UNIX ()]  @
+        │   └── [UNIX ()]  @
+        ├── [24]  nginx
+        │   ├── Open files
+        │   │   ├── [REG 0]  /dev/null
+        │   │   ├── [PIPE 1]  pipe[75072]
+        │   │   ├── [PIPE 2]  pipe[75073]
+        │   │   ├── [UNIXSK 3]  unix[75782 (75783) ]
+        │   │   ├── [PIPE 4]  pipe[75073]
+        │   │   ├── [PIPE 5]  pipe[75072]
+        │   │   ├── [INETSK 6]  INETSK.15
+        │   │   ├── [INETSK 7]  INETSK.16
+        │   │   ├── [UNIXSK 8]  unix[75781 (75780) ]
+        │   │   ├── [EVENTPOLL 9]  EVENTPOLL.26
+        │   │   ├── [EVENTFD 10]  EVENTFD.27
+        │   │   ├── [EVENTFD 11]  EVENTFD.28
+        │   │   ├── [UNIXSK 12]  unix[75784 (75785) ]
+        │   │   ├── [UNIXSK 13]  unix[75786 (75787) ]
+        │   │   ├── [cwd]  /
+        │   │   └── [root]  /
+        │   └── Open sockets
+        │       ├── [UNIX ()]  @
+        │       ├── [TCP (LISTEN)]  0.0.0.0:80 -> 0.0.0.0:0 (↑ 16.0 KB ↓ 128.0 KB)
+        │       ├── [TCP (LISTEN)]  :::80 -> :::0 (↑ 16.0 KB ↓ 128.0 KB)
+        │       ├── [UNIX ()]  @
+        │       ├── [UNIX ()]  @
+        │       └── [UNIX ()]  @
+        ├── [25]  nginx
+        │   ├── Open files
+        │   │   ├── [REG 0]  /dev/null
+        │   │   ├── [PIPE 1]  pipe[75072]
+        │   │   ├── [PIPE 2]  pipe[75073]
+        │   │   ├── [UNIXSK 3]  unix[75780 (75781) ]
+        │   │   ├── [PIPE 4]  pipe[75073]
+        │   │   ├── [PIPE 5]  pipe[75072]
+        │   │   ├── [INETSK 6]  INETSK.15
+        │   │   ├── [INETSK 7]  INETSK.16
+        │   │   ├── [UNIXSK 8]  unix[75784 (75785) ]
+        │   │   ├── [UNIXSK 9]  unix[75786 (75787) ]
+        │   │   ├── [UNIXSK 10]  unix[75783 (75782) ]
+        │   │   ├── [EVENTPOLL 11]  EVENTPOLL.31
+        │   │   ├── [EVENTFD 12]  EVENTFD.32
+        │   │   ├── [EVENTFD 13]  EVENTFD.33
+        │   │   ├── [cwd]  /
+        │   │   └── [root]  /
+        │   └── Open sockets
+        │       ├── [UNIX ()]  @
+        │       ├── [TCP (LISTEN)]  0.0.0.0:80 -> 0.0.0.0:0 (↑ 16.0 KB ↓ 128.0 KB)
+        │       ├── [TCP (LISTEN)]  :::80 -> :::0 (↑ 16.0 KB ↓ 128.0 KB)
+        │       ├── [UNIX ()]  @
+        │       ├── [UNIX ()]  @
+        │       └── [UNIX ()]  @
+        ├── [26]  nginx
+        │   ├── Open files
+        │   │   ├── [REG 0]  /dev/null
+        │   │   ├── [PIPE 1]  pipe[75072]
+        │   │   ├── [PIPE 2]  pipe[75073]
+        │   │   ├── [UNIXSK 3]  unix[75780 (75781) ]
+        │   │   ├── [PIPE 4]  pipe[75073]
+        │   │   ├── [PIPE 5]  pipe[75072]
+        │   │   ├── [INETSK 6]  INETSK.15
+        │   │   ├── [INETSK 7]  INETSK.16
+        │   │   ├── [UNIXSK 8]  unix[75786 (75787) ]
+        │   │   ├── [UNIXSK 9]  unix[75782 (75783) ]
+        │   │   ├── [UNIXSK 12]  unix[75785 (75784) ]
+        │   │   ├── [EVENTPOLL 13]  EVENTPOLL.36
+        │   │   ├── [EVENTFD 14]  EVENTFD.37
+        │   │   ├── [EVENTFD 15]  EVENTFD.38
+        │   │   ├── [cwd]  /
+        │   │   └── [root]  /
+        │   └── Open sockets
+        │       ├── [UNIX ()]  @
+        │       ├── [TCP (LISTEN)]  0.0.0.0:80 -> 0.0.0.0:0 (↑ 16.0 KB ↓ 128.0 KB)
+        │       ├── [TCP (LISTEN)]  :::80 -> :::0 (↑ 16.0 KB ↓ 128.0 KB)
+        │       ├── [UNIX ()]  @
+        │       ├── [UNIX ()]  @
+        │       └── [UNIX ()]  @
+        └── [27]  nginx
+            ├── Open files
+            │   ├── [REG 0]  /dev/null
+            │   ├── [PIPE 1]  pipe[75072]
+            │   ├── [PIPE 2]  pipe[75073]
+            │   ├── [UNIXSK 3]  unix[75780 (75781) ]
+            │   ├── [PIPE 4]  pipe[75073]
+            │   ├── [PIPE 5]  pipe[75072]
+            │   ├── [INETSK 6]  INETSK.15
+            │   ├── [INETSK 7]  INETSK.16
+            │   ├── [UNIXSK 9]  unix[75782 (75783) ]
+            │   ├── [UNIXSK 11]  unix[75784 (75785) ]
+            │   ├── [UNIXSK 14]  unix[75787 (75786) ]
+            │   ├── [EVENTPOLL 15]  EVENTPOLL.41
+            │   ├── [EVENTFD 16]  EVENTFD.42
+            │   ├── [EVENTFD 17]  EVENTFD.43
+            │   ├── [cwd]  /
+            │   └── [root]  /
+            └── Open sockets
+                ├── [UNIX ()]  @
+                ├── [TCP (LISTEN)]  0.0.0.0:80 -> 0.0.0.0:0 (↑ 16.0 KB ↓ 128.0 KB)
+                ├── [TCP (LISTEN)]  :::80 -> :::0 (↑ 16.0 KB ↓ 128.0 KB)
+                ├── [UNIX ()]  @
+                ├── [UNIX ()]  @
+                └── [UNIX ()]  @
+

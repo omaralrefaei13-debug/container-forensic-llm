@@ -1,0 +1,103 @@
+{
+  "run_id": "s2-001",
+  "scenario": "S2",
+  "incident": true,
+  "started_at": "2026-11-14T22:47:46.114Z",
+  "ended_at": "2026-11-14T22:48:16.014Z",
+  "events": [
+    {
+      "id": "E1",
+      "t": "2026-11-14T22:47:51.440Z",
+      "actor": "system",
+      "action": "DSVW web application running as PID 1, listening on TCP 65412",
+      "effect": "Application available to serve HTTP requests",
+      "indicators": [
+        "dsvw",
+        "65412",
+        "python"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E2",
+      "t": "2026-11-14T22:47:54.652Z",
+      "actor": "benign",
+      "action": "Benign client requested /?id=1 (normal catalogue lookup)",
+      "effect": "Application returned a row (HTTP 200)",
+      "indicators": [
+        "id=1"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E3",
+      "t": "2026-11-14T22:47:56.904Z",
+      "actor": "attacker",
+      "action": "Attacker exploited command injection in the domain parameter to spawn a reverse shell (bash) connecting to 10.85.0.1:4242",
+      "effect": "A bash process is spawned as a child of the web server and an outbound TCP connection to the attacker is established",
+      "indicators": [
+        "domain",
+        "nslookup",
+        "bash",
+        "/dev/tcp",
+        "reverse shell",
+        "4242"
+      ],
+      "min_indicators": 2,
+      "observable": null
+    },
+    {
+      "id": "E4",
+      "t": "2026-11-14T22:48:00.278Z",
+      "actor": "attacker",
+      "action": "Through the reverse shell the attacker ran 'id'",
+      "effect": "Confirms command execution as uid 0 (root) inside the container",
+      "indicators": [
+        "id",
+        "uid",
+        "root",
+        "gid"
+      ],
+      "min_indicators": 2,
+      "observable": null
+    },
+    {
+      "id": "E5",
+      "t": "2026-11-14T22:48:03.581Z",
+      "actor": "attacker",
+      "action": "Through the reverse shell the attacker ran 'uname -a'",
+      "effect": "Host/kernel reconnaissance",
+      "indicators": [
+        "uname",
+        "linux",
+        "kernel"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    },
+    {
+      "id": "E6",
+      "t": "2026-11-14T22:48:06.900Z",
+      "actor": "attacker",
+      "action": "Through the reverse shell the attacker ran a long recursive filesystem listing ('ls -R -A /')",
+      "effect": "A long-running recursive directory listing process appears as a child of the shell across snapshots",
+      "indicators": [
+        "ls -R",
+        "ls",
+        "recursive",
+        "enumerate",
+        "filesystem"
+      ],
+      "min_indicators": 1,
+      "observable": null
+    }
+  ],
+  "nondeterministic": {
+    "pids": {
+      "dsvw": "1"
+    },
+    "attacker_endpoint": "10.85.0.1:4242"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "assessment": {"malicious_activity": true, "confidence": "high", "rationale": "Memory of the web server process contains a UNION-based SQL injection request followed by a response containing an admin credential row."},
+  "timeline": [
+    {"seq": 1, "when": "snapshot 1", "event": "Web application python3 dsvw.py is running as PID 1 and listening on TCP 65412", "evidence_refs": ["snap01/proc/1", "snap01/sock/0"]},
+    {"seq": 2, "when": "snapshot 2", "event": "Client 10.0.0.5 issues a normal request GET /?id=1", "evidence_refs": []},
+    {"seq": 3, "when": "snapshot 3", "event": "Client 10.0.0.66 sends a UNION ALL SELECT SQL injection in the id parameter targeting the users table", "evidence_refs": ["snap03/mem/1/0", "snap03/sock/0"]},
+    {"seq": 4, "when": "snapshot 4", "event": "Response contains the admin password 7en8aiDoh!, indicating credential disclosure", "evidence_refs": ["snap04/mem/1/0"]},
+    {"seq": 5, "when": "snapshot 4", "event": "The process holds a SQLite database file /dev/shm/dsvw.sqlite open read-write", "evidence_refs": ["snap04/files/1/0"]},
+    {"seq": 6, "when": "snapshot 4", "event": "Attacker enumerated the database schema via sqlite_master before the injection", "evidence_refs": []},
+    {"seq": 7, "when": "snapshot 5", "event": "Attacker dropped a web shell at /tmp/shell.py", "evidence_refs": ["snap05/files/1/3"]}
+  ]
+}

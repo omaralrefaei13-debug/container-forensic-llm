@@ -1,0 +1,19 @@
+# crit decode of files.img: inet sockets (checkpoint taken while a client connection was open)
+{"state":"LISTEN","src_port":65412,"dst_port":0,"src_addr":["0.0.0.0"],"dst_addr":["0.0.0.0"]}
+{"state":"ESTABLISHED","src_port":65412,"dst_port":34615,"src_addr":["10.85.0.13"],"dst_addr":["10.85.0.1"]}
+
+# checkpointctl inspect --sockets of the same archive (ESTABLISHED socket not displayed):
+        └── Open sockets
+            ├── [TCP (LISTEN)]  0.0.0.0:65412 -> 0.0.0.0:0 (↑ 16.0 KB ↓ 128.0 KB)
+            └── [TCP (ESTABLISHED)]  10.85.0.13:65412 -> 10.85.0.1:34615 (↑ 85.0 KB ↓ 128.0 KB)
+
+
+# /etc/criu/runc.conf
+tcp-established
+skip-in-flight
+# /etc/crio/crio.conf.d/90-checkpoint.conf
+[crio.runtime]
+enable_criu_support = true
+drop_infra_ctr = false
+# runc (unlike crun) reads /etc/criu/runc.conf, needed for tcp-established
+default_runtime = "runc"

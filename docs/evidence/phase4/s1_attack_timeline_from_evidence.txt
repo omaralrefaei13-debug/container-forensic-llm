@@ -1,0 +1,1 @@
+# S1 temporal evidence: access-log lines newly appearing per snapshot (the attack timeline)

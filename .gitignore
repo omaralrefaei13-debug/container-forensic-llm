@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# raw checkpoint archives are large; keep them out of git (archive separately)
+artifacts/*
+!artifacts/.gitkeep
+
+# verbatim model outputs: keep locally, archive with the thesis data package
+results/raw/

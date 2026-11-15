@@ -1,0 +1,11 @@
+# CONFOUND: benign S0 memory contains attack-looking example strings from DSVW static page,
+# but NOT as actual access-log request lines. The access log is the real discriminator.
+
+## S0 (benign) access-log GET lines:
+GET /?id=2
+## S0 UNION string matches (static page content, present with NO attack):
+1
+
+## S1 (attack) access-log GET lines:
+GET /?id=2%20AND%20SUBSTR((SELECT%20password%20FROM%20u
+GET /?id=2%20UNION%20ALL%20SELECT%20NULL%2C%20NULL%2C%2
