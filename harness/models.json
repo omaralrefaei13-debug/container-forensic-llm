@@ -13,7 +13,7 @@
       "temperature": 0,
       "seed": 42,
       "num_ctx": 6144,
-      "num_predict": 900,
+      "num_predict": 700,
       "num_thread": 6
     },
     "timeout": 1800,

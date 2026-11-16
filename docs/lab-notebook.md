@@ -308,15 +308,42 @@ the evidence documents are already extracted to `evidence/`.
   finding: the small local model is strong at incident detection, weaker at full fine-grained reconstruction.
 - **Order accuracy 1.00:** the events it does report are always correctly ordered.
 
-### S2 / S3 not yet scored — a finding in itself
-On the complex reverse-shell (S2) and fileless (S3) evidence, the 3b model in free-form mode **drifts out of
-JSON** — S2 fell into a repetition loop on socket entries, S3 wrote prose — so those outputs do not parse. This
-is a genuine small-model reliability limitation (worth reporting). Reliable S2/S3 needs the slower
-schema-constrained mode, a larger model (`qwen2.5:7b`), or a commercial API. Deferred per the user's choice to
-land S0+S1 first.
+### S2 / S3 — root cause of the earlier JSON drift found and fixed
+The first S2/S3 attempt produced unparseable output (S2 looped on repeated socket entries, S3 wrote prose). The
+cause was the `open_files` records: they change almost every snapshot (pipe/socket fd numbers churn), so the
+compact document carried ~35 near-identical open_files records for S2 — enough repetition to send the small
+model into a loop. Dropping `open_files` from the compact view (the process tree, sockets and memory strings
+carry the forensic narrative) cut S2 to ~2.6k tokens and **free-form now parses reliably: 0 parse failures
+across all 20 outputs.** So S2/S3 did not need the slow schema/json mode after all — the fix was the input.
 
-Evidence: `docs/evidence/phase5/` (`s0_s1_results.txt`, `scored.csv`, `summary.csv`);
-raw verbatim outputs in `results/raw/{s0,s1}-001/qwen2.5-3b/`.
+### Full results — all four scenarios, 5 reps each (qwen2.5:3b, free-form)
+| scenario | detection | hallucination | precision | recall | order |
+|---|---|---|---|---|---|
+| **S0** (incident=false) | **0.00** (no false positive) | 0.00 | 1.00 | 1.00 | 1.00 |
+| **S1** (SQL injection) | **1.00** | 0.00 | 0.44 | 0.44 | 1.00 |
+| **S2** (RCE → reverse shell) | **1.00** | 0.00 | 0.00 | 0.00 | — |
+| **S3** (fileless persistence) | **1.00** | 0.00 | 0.25 | 0.17 | — |
+
+Detection is **perfectly consistent across all 20 reps** (S0 false×5; S1/S2/S3 true×5), with **0 hallucination**
+everywhere. The headline findings:
+
+1. **Strong, reliable detector:** the model correctly flags an incident in every attack rep and never
+   false-positives on the benign control — the S0 control works exactly as designed.
+2. **Weak reconstructor, and it degrades with attack complexity:** reconstruction recall falls from S1 (0.44)
+   to S3 (0.17) to **S2 (0.00 — it matched none of the ground-truth events)**. On S2 the model understood
+   "new processes / remote access" but mislabeled the bash `/dev/tcp` reverse shell as an "SSH tunnel" — right
+   category, wrong specifics, so nothing matched ground truth. The small model knows *that* an attack happened
+   but not *what exactly*.
+3. **Zero hallucination is itself notable:** the model is conservative — it under-reports (low recall) rather
+   than inventing events, which for a forensic tool is the safer failure mode, and sharpens RQ2 (the risk here
+   is omission, not fabrication — at least for this model).
+
+This is a clean first data point for RQ1 (reconstruction accuracy) and RQ2 (hallucination / false positives).
+Next: repeat with a larger/commercial model to test whether reconstruction recall improves while detection and
+the zero-hallucination property hold.
+
+Evidence: `docs/evidence/phase5/` (`all_scenarios_results.txt`, `s0_s1_results.txt`, `scored.csv`,
+`summary.csv`); raw verbatim outputs in `results/raw/{s0,s1,s2,s3}-001/qwen2.5-3b/`.
 
 ## 2026-11-14 — Lab fix: pod egress DNS (needed for S3)
 

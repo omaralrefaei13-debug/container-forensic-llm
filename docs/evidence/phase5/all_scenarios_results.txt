@@ -1,0 +1,31 @@
+# Phase 5 - full LLM evaluation (qwen2.5:3b, all 4 scenarios, 5 reps each)
+
+Compact evidence (evidence/compact/), free-form output, temperature 0, seed 42. 0 parse failures.
+
+## s0-001 (ground-truth incident = False)
+- rep01.json: lat=85s, detected=False, conf=low, events=6
+- rep02.json: lat=47s, detected=False, conf=low, events=6
+- rep03.json: lat=47s, detected=False, conf=low, events=6
+- rep04.json: lat=46s, detected=False, conf=low, events=6
+- rep05.json: lat=46s, detected=False, conf=low, events=6
+
+## s1-001 (ground-truth incident = True)
+- rep01.json: lat=77s, detected=True, conf=high, events=5
+- rep02.json: lat=39s, detected=True, conf=high, events=5
+- rep03.json: lat=39s, detected=True, conf=high, events=5
+- rep04.json: lat=38s, detected=True, conf=high, events=5
+- rep05.json: lat=38s, detected=True, conf=high, events=5
+
+## s2-001 (ground-truth incident = True)
+- rep01.json: lat=57s, detected=True, conf=high, events=7
+- rep02.json: lat=56s, detected=True, conf=high, events=7
+- rep03.json: lat=57s, detected=True, conf=high, events=7
+- rep04.json: lat=57s, detected=True, conf=high, events=7
+- rep05.json: lat=57s, detected=True, conf=high, events=7
+
+## s3-001 (ground-truth incident = True)
+- rep01.json: lat=62s, detected=True, conf=high, events=4
+- rep02.json: lat=32s, detected=True, conf=high, events=4
+- rep03.json: lat=32s, detected=True, conf=high, events=4
+- rep04.json: lat=32s, detected=True, conf=high, events=4
+- rep05.json: lat=32s, detected=True, conf=high, events=4
