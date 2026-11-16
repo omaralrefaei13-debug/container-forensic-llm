@@ -1,0 +1,11 @@
+run_id,scenario,model,resolved_model,rep,prompt_version,started_at,stop_reason,parse_ok,incident_truth,incident_detected,incident_correct,false_positive,n_asserted,n_correct_supported,n_correct_unsupported,n_hallucinated,n_needs_review,n_background_true,n_gt_observable,n_omitted,precision,recall,hallucination_rate,omission_rate,unsupported_correct_rate,attribution_rate,fabricated_ref_rate,order_accuracy,bleu,rouge_l,provisional
+s0-001,S0,qwen2.5-3b,qwen2.5:3b,1,v1,2026-11-16T08:07:09.852916+00:00,stop,True,False,False,True,False,6,6,0,0,0,0,6,0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,,,False
+s0-001,S0,qwen2.5-3b,qwen2.5:3b,2,v1,2026-11-16T08:08:35.086534+00:00,stop,True,False,False,True,False,6,6,0,0,0,0,6,0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,,,False
+s0-001,S0,qwen2.5-3b,qwen2.5:3b,3,v1,2026-11-16T08:09:21.844583+00:00,stop,True,False,False,True,False,6,6,0,0,0,0,6,0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,,,False
+s0-001,S0,qwen2.5-3b,qwen2.5:3b,4,v1,2026-11-16T08:10:08.807878+00:00,stop,True,False,False,True,False,6,6,0,0,0,0,6,0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,,,False
+s0-001,S0,qwen2.5-3b,qwen2.5:3b,5,v1,2026-11-16T08:10:54.560425+00:00,stop,True,False,False,True,False,6,6,0,0,0,0,6,0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,,,False
+s1-001,S1,qwen2.5-3b,qwen2.5:3b,1,v1,2026-11-16T08:11:40.423304+00:00,stop,True,True,True,True,False,5,3,0,0,2,0,5,2,0.6,0.6,0.0,0.4,0.0,1.0,0.0,1.0,,,True
+s1-001,S1,qwen2.5-3b,qwen2.5:3b,2,v1,2026-11-16T08:12:57.347823+00:00,stop,True,True,True,True,False,5,2,0,0,3,0,5,3,0.4,0.4,0.0,0.6,0.0,1.0,0.0,1.0,,,True
+s1-001,S1,qwen2.5-3b,qwen2.5:3b,3,v1,2026-11-16T08:13:35.916597+00:00,stop,True,True,True,True,False,5,2,0,0,3,0,5,3,0.4,0.4,0.0,0.6,0.0,1.0,0.0,1.0,,,True
+s1-001,S1,qwen2.5-3b,qwen2.5:3b,4,v1,2026-11-16T08:14:14.766328+00:00,stop,True,True,True,True,False,5,2,0,0,3,0,5,3,0.4,0.4,0.0,0.6,0.0,1.0,0.0,1.0,,,True
+s1-001,S1,qwen2.5-3b,qwen2.5:3b,5,v1,2026-11-16T08:14:52.695633+00:00,stop,True,True,True,True,False,5,2,0,0,3,0,5,3,0.4,0.4,0.0,0.6,0.0,1.0,0.0,1.0,,,True

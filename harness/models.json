@@ -1,12 +1,55 @@
 [
-  {"name": "mock", "provider": "mock", "enabled": true},
-
-  {"name": "claude-opus-5-5", "provider": "anthropic", "model": "claude-opus-5-5",
-   "effort": "high", "max_tokens": 16000, "enabled": false},
-
-  {"name": "openai-model", "provider": "openai", "model": "SET-EXACT-MODEL-ID",
-   "params": {"temperature": 0, "seed": 42}, "enabled": false},
-
-  {"name": "local-llama", "provider": "ollama", "model": "llama3.1:8b",
-   "base_url": "http://127.0.0.1:11434", "params": {"temperature": 0, "seed": 42}, "enabled": false}
+  {
+    "name": "mock",
+    "provider": "mock",
+    "enabled": false
+  },
+  {
+    "name": "qwen2.5-3b",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "base_url": "http://127.0.0.1:11434",
+    "params": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 6144,
+      "num_predict": 900,
+      "num_thread": 6
+    },
+    "timeout": 1800,
+    "enabled": true,
+    "format": "none"
+  },
+  {
+    "name": "qwen2.5-7b",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "base_url": "http://127.0.0.1:11434",
+    "params": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 16384,
+      "num_predict": 1200
+    },
+    "timeout": 3600,
+    "enabled": false
+  },
+  {
+    "name": "claude-opus-5-5",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "max_tokens": 16000,
+    "enabled": false
+  },
+  {
+    "name": "openai-model",
+    "provider": "openai",
+    "model": "SET-EXACT-MODEL-ID",
+    "params": {
+      "temperature": 0,
+      "seed": 42
+    },
+    "enabled": false
+  }
 ]

@@ -11,7 +11,7 @@ import csv
 import json
 from itertools import combinations
 
-from common import ANNOTATION_DIR, EVIDENCE_DIR, GT_DIR, RAW_DIR, RESULTS_DIR, load_json, load_jsonl
+from common import ANNOTATION_DIR, EVIDENCE_DIR, GT_DIR, RAW_DIR, RESULTS_DIR, load_json, load_jsonl, robust_json_parse
 
 try:
     import sacrebleu
@@ -84,7 +84,7 @@ def score_one(rec, gt, valid_refs):
         "stop_reason": rec["stop_reason"], "parse_ok": True,
     }
     try:
-        out = json.loads(rec["output_text"])
+        out = robust_json_parse(rec["output_text"])
         timeline = sorted(out.get("timeline", []), key=lambda e: e.get("seq", 0))
         detected = out.get("assessment", {}).get("malicious_activity")
     except (TypeError, json.JSONDecodeError):

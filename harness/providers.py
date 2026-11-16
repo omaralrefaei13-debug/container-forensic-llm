@@ -72,13 +72,21 @@ def _openai(cfg, system, user, run_id):
 
 
 def _ollama(cfg, system, user, run_id):
+    # `format`: "schema" constrains generation to OUTPUT_SCHEMA (guaranteed-valid but, with a nested schema,
+    # extremely slow under CPU-only inference — grammar evaluation per token). "json" is lightweight JSON mode
+    # (valid JSON, no heavy grammar) and is the default here; "none" is free-form. The exact structure is pinned
+    # by the system prompt, and the harness parses leniently. Pick per the model config's "format" field.
+    fmt = cfg.get("format", "json")
     body = {
         "model": cfg["model"],
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "stream": False,
-        "format": OUTPUT_SCHEMA,
         "options": cfg.get("params", {}),
     }
+    if fmt == "schema":
+        body["format"] = OUTPUT_SCHEMA
+    elif fmt == "json":
+        body["format"] = "json"
     url = cfg.get("base_url", "http://127.0.0.1:11434").rstrip("/") + "/api/chat"
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=cfg.get("timeout", 1800)) as r:

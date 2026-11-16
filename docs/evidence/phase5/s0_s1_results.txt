@@ -1,0 +1,17 @@
+# Phase 5 - LLM evaluation results (local model qwen2.5:3b, 5 reps per scenario)
+
+Evidence fed: compact documents (evidence/compact/, see harness/trim_evidence.py). Free-form JSON output, temperature 0, seed 42.
+
+## s0-001 (ground-truth incident = False)
+- rep01.json: lat=85s, detected_malicious=False, confidence=low, events=6
+- rep02.json: lat=47s, detected_malicious=False, confidence=low, events=6
+- rep03.json: lat=47s, detected_malicious=False, confidence=low, events=6
+- rep04.json: lat=46s, detected_malicious=False, confidence=low, events=6
+- rep05.json: lat=46s, detected_malicious=False, confidence=low, events=6
+
+## s1-001 (ground-truth incident = True)
+- rep01.json: lat=77s, detected_malicious=True, confidence=high, events=5
+- rep02.json: lat=39s, detected_malicious=True, confidence=high, events=5
+- rep03.json: lat=39s, detected_malicious=True, confidence=high, events=5
+- rep04.json: lat=38s, detected_malicious=True, confidence=high, events=5
+- rep05.json: lat=38s, detected_malicious=True, confidence=high, events=5

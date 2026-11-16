@@ -1,0 +1,3 @@
+scenario,model,n_outputs,parse_failures,provisional_outputs,incident_detected_rate,false_positive_rate,precision_mean,precision_sd,recall_mean,recall_sd,hallucination_rate_mean,hallucination_rate_sd,omission_rate_mean,omission_rate_sd,unsupported_correct_rate_mean,unsupported_correct_rate_sd,attribution_rate_mean,attribution_rate_sd,fabricated_ref_rate_mean,fabricated_ref_rate_sd,order_accuracy_mean,order_accuracy_sd,bleu_mean,bleu_sd,rouge_l_mean,rouge_l_sd
+S0,qwen2.5-3b,5,0,0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,,,,
+S1,qwen2.5-3b,5,0,5,1.0,,0.44000000000000006,0.08944271909999157,0.44000000000000006,0.08944271909999157,0.0,0.0,0.5599999999999999,0.08944271909999157,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,,,,

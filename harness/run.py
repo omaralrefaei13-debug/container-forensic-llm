@@ -9,15 +9,17 @@ import json
 import sys
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 import providers
 from common import EVIDENCE_DIR, PROMPT_DIR, list_runs, load_json, raw_path
 
 
-def build_prompt(version, run_id):
+def build_prompt(version, run_id, evidence_dir=None):
     system = (PROMPT_DIR / f"{version}_system.md").read_text(encoding="utf-8")
     template = (PROMPT_DIR / f"{version}_user.md").read_text(encoding="utf-8")
-    evidence = (EVIDENCE_DIR / f"{run_id}.jsonl").read_text(encoding="utf-8-sig").strip()
+    ev_dir = evidence_dir or EVIDENCE_DIR
+    evidence = (ev_dir / f"{run_id}.jsonl").read_text(encoding="utf-8-sig").strip()
     return system, template.replace("{evidence}", evidence)
 
 
@@ -28,7 +30,9 @@ def main():
     ap.add_argument("--prompt", default="v1")
     ap.add_argument("--runs", nargs="*", help="run IDs (default: every run with ground truth + evidence)")
     ap.add_argument("--only-model", help="run just this model name, even if disabled")
+    ap.add_argument("--evidence-dir", help="evidence directory (e.g. evidence/compact for the compacted docs)")
     a = ap.parse_args()
+    ev_dir = Path(a.evidence_dir) if a.evidence_dir else None
 
     models = load_json(a.models)
     if a.only_model:
@@ -41,7 +45,7 @@ def main():
 
     failures = 0
     for run_id in runs:
-        system, user = build_prompt(a.prompt, run_id)
+        system, user = build_prompt(a.prompt, run_id, ev_dir)
         prompt_sha = hashlib.sha256((system + "\n" + user).encode()).hexdigest()
         for cfg in models:
             for rep in range(1, a.reps + 1):

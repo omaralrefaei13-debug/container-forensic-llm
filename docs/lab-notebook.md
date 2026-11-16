@@ -271,6 +271,53 @@ snapshots); `groundtruth/s3-001.json` (6 events); `artifacts/s3-001/exfil_sink.l
 **All four scenarios (S0, S1, S2, S3) are now reproduced with recorded ground truth and extracted evidence
 documents.** Phase 3 and Phase 4 are complete for the full scenario set.
 
+## 2026-11-16 — Phase 5: LLM evaluation (local model, first pass S0 + S1)
+
+Set up the evaluation on the host (Windows): installed Ollama and pulled a local open-weight model
+(`qwen2.5:3b`, the CPU-feasible size). The VM was saved (state) to free RAM — Phase 5 needs only the host, as
+the evidence documents are already extracted to `evidence/`.
+
+### Resource adaptations (documented, not silent)
+- **Evidence compaction** (`harness/trim_evidence.py` → `evidence/compact/`): the faithful documents are
+  10–20k tokens; CPU-only inference of that is impractically slow. The compact view keeps the snapshot_meta,
+  the process/socket records **only when they change** (so new processes/sockets still appear), and the
+  forensic-interest memory strings (HTTP/SQL/shell/credential/`/proc` lines), and drops `open_files` (its
+  pipe/socket fd numbers churn every snapshot — many near-identical records that also triggered repetition
+  loops in the small model). No attack evidence is dropped; compact docs are 1.5–2.6k tokens. The full
+  documents remain in `evidence/`, and which document fed each run is recorded per run.
+- **CPU throttling was a false alarm:** WMI `CurrentClockSpeed` read 1.2 GHz under load, but
+  `% Processor Performance` was ~220–240 % (≈2.7 GHz) — the CPU boosts fine. Switching the Windows power plan
+  to High Performance still dropped per-call latency from ~97 s to ~33–47 s (the plan does help sustained
+  clocks). WMI's 1.2 GHz is just the nominal base and is not the real running speed.
+- **Output format:** Ollama's schema-constrained and `json` formats are extremely slow under CPU (grammar
+  evaluation per token). Free-form generation with a structure-pinning prompt + a lenient JSON parser
+  (`common.robust_json_parse`) is used instead — ~33 s/call. Determinism: temperature 0, fixed seed; variance
+  across repetitions is still reported per the methodology.
+
+### Results — S0 (benign control) and S1 (SQL injection), 5 reps each
+| scenario | detection rate | hallucination | precision | recall | order acc. |
+|---|---|---|---|---|---|
+| **S0** (incident=false) | **0.00** (no false positive) | 0.00 | 1.00 | 1.00 | 1.00 |
+| **S1** (incident=true) | **1.00** (detected every rep) | 0.00 | 0.44 | 0.44 | 1.00 |
+
+- **Detection is perfectly consistent across the 5 reps:** S0 → `malicious_activity=false` all 5 times
+  (false-positive rate 0 — the control works); S1 → `true` all 5 times, confidence `high`.
+- **Zero hallucination** in both: no asserted event lacked a basis.
+- **But S1 recall ≈ 0.44:** the model reliably *detects* the SQL injection and cites real evidence, but
+  *reconstructs only ~44 % of the ground-truth events* — it gets the headline right and misses detail. A key
+  finding: the small local model is strong at incident detection, weaker at full fine-grained reconstruction.
+- **Order accuracy 1.00:** the events it does report are always correctly ordered.
+
+### S2 / S3 not yet scored — a finding in itself
+On the complex reverse-shell (S2) and fileless (S3) evidence, the 3b model in free-form mode **drifts out of
+JSON** — S2 fell into a repetition loop on socket entries, S3 wrote prose — so those outputs do not parse. This
+is a genuine small-model reliability limitation (worth reporting). Reliable S2/S3 needs the slower
+schema-constrained mode, a larger model (`qwen2.5:7b`), or a commercial API. Deferred per the user's choice to
+land S0+S1 first.
+
+Evidence: `docs/evidence/phase5/` (`s0_s1_results.txt`, `scored.csv`, `summary.csv`);
+raw verbatim outputs in `results/raw/{s0,s1}-001/qwen2.5-3b/`.
+
 ## 2026-11-14 — Lab fix: pod egress DNS (needed for S3)
 
 Pods could not resolve DNS (so `apt-get` inside a pod failed), although pod IPv4 egress worked. Cause: CoreDNS

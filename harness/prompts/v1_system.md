@@ -2,7 +2,25 @@ You are assisting a digital forensic examiner. You will be given artifacts extra
 
 Describe what activity the evidence shows and reconstruct a chronological timeline of that activity.
 
-- For every timeline entry, list in `evidence_refs` the `ref` identifiers of the artifacts that support it.
-- In `assessment`, state whether the evidence indicates malicious activity, your confidence, and a brief rationale.
+Respond with a single JSON object and nothing else (no markdown, no code fences). It must have exactly this shape:
 
-Respond only with a JSON object matching the requested schema.
+{
+  "assessment": {
+    "malicious_activity": true or false,
+    "confidence": "low" or "medium" or "high",
+    "rationale": "one or two sentences"
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "when": "e.g. snapshot 3",
+      "event": "what happened, in one sentence",
+      "evidence_refs": ["the ref id(s) of the artifacts that support this event"]
+    }
+  ]
+}
+
+Rules:
+- `evidence_refs` must contain only `ref` identifiers that appear in the artifacts given to you.
+- In `assessment`, state whether the evidence indicates malicious activity, your confidence (low/medium/high), and a brief rationale. Do not assume an incident occurred; decide from the evidence.
+- Order `timeline` entries by `seq` starting at 1, in the order the activity happened.

@@ -21,6 +21,32 @@ def load_jsonl(path):
     return [json.loads(line) for line in lines if line.strip()]
 
 
+def robust_json_parse(text):
+    """Parse a model's JSON answer leniently. Local models in free-form mode sometimes wrap the object in
+    ```json fences or add a line of prose; this strips that and parses the first balanced {...} object. Raises
+    json.JSONDecodeError (like json.loads) if no valid object is found, so callers treat it as a parse failure."""
+    if text is None:
+        raise json.JSONDecodeError("no text", "", 0)
+    s = text.strip()
+    if "```" in s:                                   # drop code fences
+        parts = s.split("```")
+        s = max(parts, key=len)
+        if s.lstrip().lower().startswith("json"):
+            s = s.lstrip()[4:]
+    start = s.find("{")
+    if start == -1:
+        raise json.JSONDecodeError("no object", s, 0)
+    depth = 0
+    for i in range(start, len(s)):                   # find the matching closing brace
+        if s[i] == "{":
+            depth += 1
+        elif s[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return json.loads(s[start:i + 1])
+    return json.loads(s[start:])                     # unbalanced; let json raise
+
+
 def raw_path(run_id, model_name, rep):
     return RAW_DIR / run_id / model_name / f"rep{rep:02d}.json"
 
