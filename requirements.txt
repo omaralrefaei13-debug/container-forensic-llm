@@ -1,5 +1,12 @@
+# LLM providers
 anthropic>=0.69
-openai>=1.50
+openai>=1.50          # also drives Google Gemini via its OpenAI-compatible endpoint
+
+# scoring
 sacrebleu==2.4.3
 rouge-score==0.1.2
 scipy>=1.13
+
+# statistics + figures (Phase 6)
+numpy>=1.26
+matplotlib>=3.8

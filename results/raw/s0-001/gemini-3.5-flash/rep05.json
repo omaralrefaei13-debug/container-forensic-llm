@@ -1,0 +1,81 @@
+{
+  "run_id": "s0-001",
+  "model_name": "gemini-3.5-flash",
+  "model_config": {
+    "name": "gemini-3.5-flash",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "max_tokens": 16000,
+    "params": {
+      "max_tokens": 16000,
+      "temperature": 0
+    },
+    "enabled": true
+  },
+  "resolved_model": "gemini-3.5-flash",
+  "rep": 5,
+  "prompt_version": "v1",
+  "prompt_sha256": "7676a613d9f70470a88a2433483bdbfca4aef24c4e4ebfe28e5c106ccde7ce3e",
+  "started_at": "2026-11-16T10:04:32.808956+00:00",
+  "latency_s": 9.438,
+  "stop_reason": "stop",
+  "usage": {
+    "completion_tokens": 510,
+    "prompt_tokens": 13558,
+    "total_tokens": 15450,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 11568,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "error": null,
+  "output_text": "{\n  \"assessment\": {\n    \"malicious_activity\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"The evidence shows normal operation of the Damn Small Vulnerable Web (DSVW) application receiving standard HTTP GET requests for user IDs 1, 2, and 3 using curl. Although the application source code loaded into memory contains built-in vulnerability demo links, no actual malicious payloads were supplied by the client.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The DSVW web application is initialized and starts listening on TCP port 65412.\",\n      \"evidence_refs\": [\"snap001/proc\", \"snap001/sockets\", \"snap001/mem\"]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"Client 10.85.0.1 issues a standard HTTP GET request for user ID 1 via curl.\",\n      \"evidence_refs\": [\"snap004/mem\"]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"Client 10.85.0.1 issues an HTTP GET request for user ID 2.\",\n      \"evidence_refs\": [\"snap005/mem\"]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"Client 10.85.0.1 issues an HTTP GET request for user ID 3.\",\n      \"evidence_refs\": [\"snap006/mem\"]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"Client issues a repeated HTTP GET request for user ID 1.\",\n      \"evidence_refs\": [\"snap007/mem\"]\n    },\n    {\n      \"seq\": 6,\n      \"when\": \"snapshot 8\",\n      \"event\": \"Client issues a repeated HTTP GET request for user ID 2.\",\n      \"evidence_refs\": [\"snap008/mem\"]\n    }\n  ]\n}",
+  "provider_response": {
+    "id": "MdX6asW2MN-QxN8P7sOP8Q0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"assessment\": {\n    \"malicious_activity\": false,\n    \"confidence\": \"high\",\n    \"rationale\": \"The evidence shows normal operation of the Damn Small Vulnerable Web (DSVW) application receiving standard HTTP GET requests for user IDs 1, 2, and 3 using curl. Although the application source code loaded into memory contains built-in vulnerability demo links, no actual malicious payloads were supplied by the client.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The DSVW web application is initialized and starts listening on TCP port 65412.\",\n      \"evidence_refs\": [\"snap001/proc\", \"snap001/sockets\", \"snap001/mem\"]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"Client 10.85.0.1 issues a standard HTTP GET request for user ID 1 via curl.\",\n      \"evidence_refs\": [\"snap004/mem\"]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"Client 10.85.0.1 issues an HTTP GET request for user ID 2.\",\n      \"evidence_refs\": [\"snap005/mem\"]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"Client 10.85.0.1 issues an HTTP GET request for user ID 3.\",\n      \"evidence_refs\": [\"snap006/mem\"]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"Client issues a repeated HTTP GET request for user ID 1.\",\n      \"evidence_refs\": [\"snap007/mem\"]\n    },\n    {\n      \"seq\": 6,\n      \"when\": \"snapshot 8\",\n      \"event\": \"Client issues a repeated HTTP GET request for user ID 2.\",\n      \"evidence_refs\": [\"snap008/mem\"]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "extra_content": {
+            "google": {
+              "thought_signature": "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"
+            }
+          }
+        }
+      }
+    ],
+    "created": 1794823482,
+    "model": "gemini-3.5-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 510,
+      "prompt_tokens": 13558,
+      "total_tokens": 15450,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11568,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  }
+}

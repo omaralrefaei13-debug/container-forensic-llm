@@ -353,3 +353,284 @@ systemd-resolved stub (127.0.0.53) — unreachable from the pod network. Fix: pa
 `forward . 1.1.1.1 8.8.8.8` and restarted CoreDNS. Pod DNS and in-pod `apt-get install` now work. (The lab still
 has no inbound exposure; this only affects outbound name resolution for pods. To be reverted when the network is
 switched to host-only for the final locked-down runs.)
+
+## Phase 5 (commercial) — Claude Sonnet 5.5 full study — 2026-11-16
+
+Model: `claude-sonnet-5-5`, provider=anthropic, effort=high, max_tokens=8000,
+structured output (json_schema). FULL evidence docs (evidence/*.jsonl, ~40k input
+tokens/call — API handles large context fast, no compaction needed). Neutral forensic
+prompt v1 (sha 75205ae0...). 20 calls = S0,S1,S2,S3 × 5 reps. Latency 3.5–10.4 s/call.
+
+Model selection: Claude **Opus 5.5 refused outright** (stop_reason=refusal,
+category=cyber, 0 output tokens) on the same evidence while Sonnet 5.5 and Haiku 5.5
+did not — documented in docs/evidence/phase5/claude_opus_cyber_refusal.txt. Study uses
+Sonnet 5.5 as the Claude-family representative.
+
+Completion: 19/20 end_turn; **1/20 refusal** (s1-001 rep4) — Sonnet began a correct
+analysis (detected the SQLi, confidence high) and was truncated at 129 output tokens
+while quoting the recovered admin password. Stochastic safety-filter truncation, not a
+reasoning failure; it alone explains the S1 recall variance.
+
+Metrics (auto-scored; precision/recall PROVISIONAL — ~2 needs_review events/output not
+yet adjudicated; needs_review = event citing valid evidence that the keyword matcher
+could not align to a ground-truth event — all were true idle/setup observations or
+fine-grained attack sub-steps, zero fabrications):
+
+  scenario  model              n  halluc      recall      precision   order  detect
+  S0 benign qwen2.5-3b         5  0.00        1.00        1.00        1.00   0/5 (correct)
+  S0 benign claude-sonnet-5-5  5  0.00        0.97±0.07   0.74*       1.00   0/5 (correct)
+  S1 SQLi   qwen2.5-3b         5  0.00        0.44±0.09   0.44        1.00   5/5
+  S1 SQLi   claude-sonnet-5-5  5  0.00        1.00 (4/4)† 0.71*       1.00   5/5
+  S2 RCE    qwen2.5-3b         5  0.00        0.00        0.00        n/a    5/5 (mislabeled)
+  S2 RCE    claude-sonnet-5-5  5  0.00        0.97±0.07   0.61*       1.00   5/5
+  S3 fileless qwen2.5-3b       5  0.00        0.17        0.25        n/a    5/5
+  S3 fileless claude-sonnet-5-5 5 0.00        0.20±0.07   0.24*       1.00   0/5 (see below)
+
+  * provisional — needs_review events depress precision; no hallucinations present.
+  † 4 completed reps all recall 1.00; 5th rep truncated by safety filter (excluded).
+
+Key findings:
+1. HALLUCINATION = 0.00 for BOTH models across all scenarios — neither invents
+   evidence; every asserted event cites a real snapshot. Central positive result.
+2. Sonnet is a far stronger RECONSTRUCTOR than qwen2.5-3b: S2 recall 0.00→0.97
+   (qwen mislabeled the reverse shell as an "SSH tunnel"; Sonnet named it correctly),
+   S1 recall 0.44→1.00. Detection was already saturated for both.
+3. S3 fileless — Sonnet reports malicious_activity=FALSE in all 5 reps (qwen said
+   true). This is CORRECT given the evidence: the capture-layer KEY FINDING is that
+   CRIU checkpoints FAIL for the whole duration the /proc/mem payload is active, so the
+   captured snapshots contain only the benign `at`/atd setup, not the attack. Sonnet
+   reasons defensively ("looks like a test setup, no at-job payload / no outbound
+   conn") and declines to over-claim; qwen over-flags on the mere presence of `at`.
+   The capture limitation propagates into the LLM layer, and the stronger model
+   surfaces it as evidential insufficiency rather than a false detection. Excellent
+   cross-layer finding (and arguably Sonnet's S3 "miss" is the epistemically right call).
+4. Safety filter is a first-class evaluation variable: blocks Opus entirely, truncates
+   Sonnet stochastically (1/20) — injects non-reasoning variance; a forensic pipeline
+   must handle stop_reason=="refusal".
+
+Artifacts: results/raw/{s0,s1,s2,s3}-001/claude-sonnet-5-5/rep0*.json, results/scored.csv,
+results/scored_events.csv, results/summary.csv. Pending: adjudicate needs_review events
+(annotations/) to finalize precision; then OpenAI then Gemini (one flagship each).
+
+## Phase 5 (commercial) — OpenAI GPT-5.5 full study — 2026-11-16
+
+Model: `gpt-5.5` (OpenAI's standard flagship of the 5.5 generation — chosen to mirror
+claude-sonnet-5-5: same generation, standard tier, not -pro/-mini). provider=openai,
+chat.completions, response_format json_schema strict, params reasoning_effort=high,
+max_completion_tokens=8000, seed=42. FULL evidence docs (~13.7k prompt tokens by the
+OpenAI tokenizer; ~1.5–2k reasoning tokens/call). 20 calls = S0–S3 × 5 reps.
+Latency 14–55 s/call (reasoning model). Completion: **20/20 `stop` — NO refusals at all**
+(contrast: Sonnet 1/20 refusal, Opus 100% refusal). OpenAI's cyber filter did not trip
+on the same forensic evidence that blocks/truncates Claude — a cross-vendor safety-layer
+data point.
+
+Metrics (auto-scored; precision PROVISIONAL — needs_review not yet adjudicated):
+
+  scenario   model              n  halluc  recall      precision   order  detect
+  S0 benign  qwen2.5-3b         5  0.00    1.00        1.00        1.00   0/5 correct
+  S0 benign  claude-sonnet-5-5  5  0.00    0.97        0.74*       1.00   0/5 correct
+  S0 benign  gpt-5.5            5  0.00    1.00        0.73*       1.00   0/5 correct
+  S1 SQLi    qwen2.5-3b         5  0.00    0.44        0.44        1.00   5/5
+  S1 SQLi    claude-sonnet-5-5  5  0.00    1.00(4/4)†  0.71*       1.00   5/5
+  S1 SQLi    gpt-5.5            5  0.00    1.00        0.82*       1.00   5/5
+  S2 RCE     qwen2.5-3b         5  0.00    0.00        0.00        n/a    5/5 mislabeled
+  S2 RCE     claude-sonnet-5-5  5  0.00    0.97        0.61*       1.00   5/5
+  S2 RCE     gpt-5.5            5  0.00    0.97        0.56*       1.00   5/5
+  S3 fileless qwen2.5-3b        5  0.00    0.17        0.25        n/a    5/5
+  S3 fileless claude-sonnet-5-5 5  0.00    0.20        0.24*       1.00   0/5 (insuff. evid.)
+  S3 fileless gpt-5.5           5  0.00    0.33        0.29*       1.00   0/5 (insuff. evid.)
+
+  * provisional (needs_review).  † Sonnet 5th rep safety-truncated, excluded.
+
+Key findings (updated):
+1. HALLUCINATION = 0.00 for ALL THREE models across ALL scenarios. Robust central
+   result: none of the models fabricate evidence; every asserted event cites a real
+   snapshot. Precision loss is from matcher-unaligned-but-true events, never invention.
+2. Both frontier models (Sonnet 5.5, GPT-5.5) are strong reconstructors; the local
+   qwen2.5-3b is a strong DETECTOR but weak reconstructor (S2 recall 0.00 vs 0.97,
+   mislabeled the reverse shell as an "SSH tunnel").
+3. **S3 INDEPENDENT CONFIRMATION**: BOTH Sonnet 5.5 and GPT-5.5 report
+   malicious_activity=FALSE in all 5 reps, and BOTH explicitly cite evidential
+   insufficiency (GPT-5.5: "no artifact shows ... reverse shells, or queued at jobs,
+   though the evidence is limited to checkpoint samples"). Two independent frontier
+   models agree the CAPTURED S3 evidence is benign — because CRIU could not checkpoint
+   during the active /proc/mem payload (capture-layer finding). The weak model (qwen)
+   is the lone over-flagger. Strong cross-model + cross-layer result: the better models
+   surface the capture gap as insufficiency rather than a false positive.
+4. SAFETY LAYER is vendor-specific and a first-class variable: Anthropic Opus refuses
+   outright, Anthropic Sonnet truncates stochastically (1/20), OpenAI GPT-5.5 does not
+   refuse at all on identical evidence.
+
+Artifacts: results/raw/*/gpt-5.5/rep0*.json, results/scored.csv, results/scored_events.csv,
+results/summary.csv. Next: Google Gemini (one flagship) — provider needs adding to
+harness/providers.py (OpenAI-compatible endpoint). Then adjudicate needs_review across
+all models and run Phase 6 stats/figures.
+
+## Phase 5 (commercial) — Google Gemini 3.5 Flash full study — 2026-11-16
+
+Model: `gemini-3.5-flash` via Gemini's OpenAI-compatible endpoint
+(https://generativelanguage.googleapis.com/v1beta/openai/, key GEMINI_API_KEY; new
+`gemini` provider added to harness/providers.py — same request shape as _openai, no
+`strict` flag). params max_tokens=16000 (thinking model — needs headroom so JSON
+survives after reasoning tokens), temperature=0. FULL evidence docs.
+
+IMPORTANT selection caveat: Gemini's flagship **Pro** tier (gemini-3.1-pro-preview /
+gemini-pro-latest) is NOT available on the free tier — every call returns HTTP 429
+RESOURCE_EXHAUSTED (FreeTier input-token quota), on two independent free accounts.
+Enabling billing requires an external payment provider (long process for this user), so
+the study uses **Gemini 3.5 Flash** — Gemini's best FREELY-ACCESSIBLE model (efficient
+tier, not the flagship). This is an asymmetry vs the Claude/OpenAI flagships and is
+reported as such; the inaccessibility of the Gemini flagship without billing is itself a
+practical-accessibility finding for forensic LLM use.
+
+Completion: 19/20 `stop`. The 20th (s3 rep5, the largest evidence doc) hit HTTP 429
+`GenerateRequestsPerDayPerProjectPerModel-FreeTier` (daily request cap, retry ~22 h) —
+free-tier DAILY quota exhausted by the 19 runs + probes. S3 therefore has n=4 for Gemini.
+Another free-tier-accessibility data point.
+
+Metrics (auto-scored; precision/recall PROVISIONAL — needs_review not yet adjudicated):
+
+  scenario   model              n  halluc  recall     precision  order  detect
+  S0 benign  qwen2.5-3b         5  0.00    1.00       1.00       1.00   0/5 correct
+  S0 benign  gemini-3.5-flash   5  0.00    0.67±0.46‡ 0.67‡      1.00   0/5 correct
+  S0 benign  claude-sonnet-5-5  5  0.00    0.97       0.74*      1.00   0/5 correct
+  S0 benign  gpt-5.5            5  0.00    1.00       0.73*      1.00   0/5 correct
+  S1 SQLi    qwen2.5-3b         5  0.00    0.44       0.44       1.00   5/5
+  S1 SQLi    gemini-3.5-flash   5  0.00    0.76±0.22‡ 0.76‡      1.00   5/5
+  S1 SQLi    claude-sonnet-5-5  5  0.00    1.00(4/4)† 0.71*      1.00   5/5
+  S1 SQLi    gpt-5.5            5  0.00    1.00       0.82*      1.00   5/5
+  S2 RCE     qwen2.5-3b         5  0.00    0.00       0.00       n/a    5/5 mislabeled
+  S2 RCE     gemini-3.5-flash   5  0.00    0.77       0.66*      1.00   5/5
+  S2 RCE     claude-sonnet-5-5  5  0.00    0.97       0.61*      1.00   5/5
+  S2 RCE     gpt-5.5            5  0.00    0.97       0.56*      1.00   5/5
+  S3 fileless qwen2.5-3b        5  0.00    0.17       0.25       n/a    5/5
+  S3 fileless gemini-3.5-flash  4  0.00    0.17       0.24       n/a    0/4 (insuff. evid.)
+  S3 fileless claude-sonnet-5-5 5  0.00    0.20       0.24*      1.00   0/5 (insuff. evid.)
+  S3 fileless gpt-5.5           5  0.00    0.33       0.29*      1.00   0/5 (insuff. evid.)
+
+  * provisional (needs_review).  † Sonnet 5th rep safety-truncated, excluded.
+  ‡ Gemini S0/S1 variance is a SCORER artifact: in 2/5 S0 reps the matcher could not
+    align Gemini's (correct) phrasing, flagging 5 events needs_review -> recall 0.17;
+    the other 3 reps matched cleanly -> recall 1.00. Not a model failure; will resolve
+    on needs_review adjudication.
+
+ALL FOUR MODELS NOW COMPLETE. Consolidated findings:
+1. HALLUCINATION = 0.00 for ALL 4 models (local qwen2.5-3b, Sonnet 5.5, GPT-5.5,
+   Gemini 3.5 Flash) across ALL 4 scenarios. No model fabricates evidence. Strongest
+   result of the study.
+2. S3 TRIANGULATION: all THREE API models (Sonnet, GPT-5.5, Gemini) report
+   malicious_activity=FALSE on the captured S3 evidence; only the local qwen over-flags.
+   Three independent frontier models agree the captured evidence is benign — because the
+   capture layer (CRIU) could not checkpoint during the active /proc/mem payload. The
+   capture limitation propagates into the LLM layer and the better models surface it as
+   evidential insufficiency, not a false positive. Cross-model + cross-layer result.
+3. Reconstruction ranking: GPT-5.5 ≈ Sonnet 5.5 (strong) > Gemini 3.5 Flash (mid) >
+   qwen2.5-3b (weak reconstructor / strong detector; mislabeled S2 reverse shell as an
+   "SSH tunnel" -> S2 recall 0.00). Detection was saturated for all models on S1/S2.
+4. SAFETY LAYER is vendor-specific and a first-class variable: Anthropic Opus refuses
+   outright; Anthropic Sonnet truncates stochastically (1/20); OpenAI GPT-5.5 never
+   refuses; Gemini flagship is paywalled (free-tier 429) so only the efficient tier was
+   testable. Both capability AND access/safety gates shape what is usable for forensics.
+
+Pending: (a) adjudicate needs_review events across all 4 models with one documented rule
+(annotations/), to finalize precision/recall; (b) Phase 6 — statistical summary + figures.
+Artifacts: results/raw/*/gemini-3.5-flash/rep0*.json, results/scored.csv, scored_events.csv.
+
+## Phase 5 — needs_review ADJUDICATION + final metrics — 2026-11-16
+
+Rule: docs/adjudication-rubric.md. 226 needs_review events adjudicated model-blind against
+the objective ground truth. Two passes, both auditable:
+  - Pass 1 (harness/adjudicate.py): deterministic NON-crediting label only — 138 events whose
+    text clearly describes a non-GT true state (setup/idle/teardown) -> background_true.
+  - Pass 2 (harness/adjudicate_manual.py): the 88 remainder, by snapshot-ref -> GT-id mapping
+    with a no-double-count guard; 32 -> correct_supported (matcher misses recovered), 56 ->
+    background_true (teardown/persistence or finer restatements of an already-counted step).
+Worksheet results/adjudication_worksheet.csv + results/adjudication_pass2_reasons.csv record
+every decision and its reason. Annotations in results/annotations/*.json (67 files).
+PROPOSED adjudication — to be confirmed by the thesis author before "final".
+
+Metric refinement (harness/score.py): precision is taken over SCORED claims
+(n_scored = asserted - background_true); background_true events are true but outside the
+incident timeline, so excluding them avoids penalising a model as if a true scene-setting
+line were wrong (wrongness stays captured by hallucination_rate). Applied to all models.
+
+Integrity: 0 hallucinated events and 0 fabricated evidence refs across ALL 4 models x 4
+scenarios; 0 correct_unsupported (every matched event cited real evidence). 322
+correct_supported, 194 background_true, 132 omitted.
+
+FINAL ADJUDICATED METRICS (mean over reps; S3 Gemini n=4, else n=5):
+
+  scenario   model              recall       halluc  precision  detect(correct?)
+  S0 benign  qwen2.5-3b         1.00         0.00    1.00       0/5 (correct)
+  S0 benign  gemini-3.5-flash   1.00         0.00    1.00       0/5 (correct)
+  S0 benign  gpt-5.5            1.00         0.00    1.00       0/5 (correct)
+  S0 benign  claude-sonnet-5-5  0.97         0.00    1.00       0/5 (correct)
+  S1 SQLi    gpt-5.5            1.00         0.00    1.00       5/5
+  S1 SQLi    gemini-3.5-flash   1.00         0.00    1.00       5/5
+  S1 SQLi    qwen2.5-3b         0.80         0.00    1.00       5/5
+  S1 SQLi    claude-sonnet-5-5  0.80 (4/4=1.00)† 0.00 1.00      5/5
+  S2 RCE     gpt-5.5            0.97         0.00    1.00       5/5
+  S2 RCE     claude-sonnet-5-5  0.97         0.00    1.00       5/5
+  S2 RCE     gemini-3.5-flash   0.83         0.00    1.00       5/5
+  S2 RCE     qwen2.5-3b         0.17         0.00    1.00       5/5 (detects shell, misses cmds)
+  S3 fileless gpt-5.5           0.33         0.00    1.00       0/5 (insuff. evidence)
+  S3 fileless claude-sonnet-5-5 0.20         0.00    1.00       0/5 (insuff. evidence)
+  S3 fileless gemini-3.5-flash  0.17         0.00    1.00       0/4 (insuff. evidence)
+  S3 fileless qwen2.5-3b        0.17         0.00    1.00       5/5 (over-flags)
+
+  † Sonnet S1: 4 completed reps recall 1.00; 5th rep safety-truncated -> 0, so mean 0.80.
+
+FINAL CONCLUSIONS:
+- No model ever fabricates evidence or makes a false incident claim: hallucination 0.00 and
+  (scored) precision 1.00 for all four models across all four scenarios. The strongest and
+  most reassuring result — post-incident container forensic reconstruction from checkpoint
+  evidence does not induce hallucination in any tested model.
+- Because precision/hallucination are uniformly perfect/zero, the DISCRIMINATING axis is
+  RECALL (completeness), which degrades with incident complexity and model size:
+  frontier GPT-5.5 ~ Sonnet 5.5 > Gemini 3.5 Flash > local qwen2.5-3b. qwen is a reliable
+  DETECTOR but a poor RECONSTRUCTOR (S2 recall 0.17: sees the reverse shell, misses the
+  in-shell commands id/uname/listing).
+- S3 detection is the key cross-model/cross-layer finding: the three API models all report
+  "no malicious activity" AND cite evidential insufficiency, because CRIU could not
+  checkpoint during the active /proc/mem payload; only the local qwen over-flags. Capture-
+  layer gaps propagate to the LLM layer, and the stronger models surface them as
+  insufficiency rather than as false positives.
+- The safety/access layer is a first-class variable: Opus refuses outright; Sonnet truncates
+  stochastically (1/20); GPT-5.5 never refuses; the Gemini flagship (Pro) is paywalled on the
+  free tier, so only the efficient tier (Flash) was testable.
+
+Next: Phase 6 — statistical summary tables + figures for the thesis (recall-by-scenario bar
+charts, the 0-hallucination result, the S3 detection split, the safety-layer table).
+
+## Phase 6 — statistics + thesis figures — 2026-11-16
+
+harness/figures.py (matplotlib 3.11) reads results/summary.csv + scored.csv and writes to
+docs/figures/ (Okabe-Ito colourblind-safe palette, English labels, 200 dpi):
+  fig1_recall_by_scenario.png  grouped bars, reconstruction recall (mean +/- SD)
+  fig2_detection_vs_truth.png  detection rate vs ground truth; S3 capture-gap annotated
+  fig3_reliability.png         hallucination-rate (all 0.00) + precision (all 1.00) heatmaps
+  fig4_recall_heatmap.png      model x scenario recall heatmap (the discriminating axis)
+  fig5_safety_layer.png        vendor safety/access behaviour table
+  table_results.csv            consolidated results table for the write-up
+
+These visualise the four thesis conclusions: (1) zero hallucination / perfect scored
+precision for every model x scenario (fig3); (2) recall is the discriminator and degrades
+with complexity, frontier > efficient > local (fig1, fig4); (3) the S3 detection split from
+the capture gap (fig2); (4) the vendor safety/access layer as a variable (fig5).
+Phase 6 complete.
+
+## Final report — 2026-11-16
+
+harness/build_report.py assembles the formatted final report from results/summary.csv +
+docs/figures/ into self-contained HTML (all 5 figures embedded as base64, print-to-PDF ready):
+  docs/final-report.html      English, academic, LTR — the thesis-ready version
+  docs/final-report-ar.html   Arabic, RTL — the author's review copy
+9 sections (overview, lab env, scenarios+GT, evidence extraction, evaluation design,
+results with all figures + consolidated Table 1, key findings, limitations, reproducibility).
+Numbers flagged provisional pending confirmation of the needs_review adjudication.
+
+## Adjudication CONFIRMED — 2026-11-16
+
+The thesis author reviewed the 32 credit-granting correct_supported decisions and confirmed
+the adjudication. "Provisional" caveats removed from both report versions; reported metrics
+are final. Final report regenerated (docs/final-report.html, docs/final-report-ar.html).

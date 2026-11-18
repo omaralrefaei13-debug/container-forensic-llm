@@ -1,0 +1,89 @@
+{
+  "run_id": "s1-001",
+  "model_name": "gpt-5.5",
+  "model_config": {
+    "name": "gpt-5.5",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "max_tokens": 8000,
+    "params": {
+      "max_completion_tokens": 8000,
+      "reasoning_effort": "high",
+      "seed": 42
+    },
+    "enabled": true
+  },
+  "resolved_model": "gpt-5.5-2026-04-23",
+  "rep": 2,
+  "prompt_version": "v1",
+  "prompt_sha256": "4e83b08160add64cc7ff5616df6157d45ce6411697d8106edb84fc0be5e3732a",
+  "started_at": "2026-11-16T09:25:07.747685+00:00",
+  "latency_s": 36.25,
+  "stop_reason": "stop",
+  "usage": {
+    "completion_tokens": 2630,
+    "prompt_tokens": 13661,
+    "total_tokens": 16291,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 2048,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 13056,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "error": null,
+  "output_text": "{\"assessment\":{\"malicious_activity\":true,\"confidence\":\"high\",\"rationale\":\"The artifacts show SQL injection exploitation of the id parameter, including a UNION payload that caused the server to return the admin credential value 7en8aiDoh! and a follow-up boolean SUBSTR test. Although the application is an intentionally vulnerable DSVW container, the observed requests are exploitation and credential extraction, not routine service activity.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The DSVW Python web application was already running as PID 1 in container dsvw, listening on 0.0.0.0:65412 with vulnerable demo endpoints and sample credentials loaded in memory.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshot 4, request logged at 2026-11-14 16:58:55\",\"event\":\"A client at 10.85.0.1 using curl requested /?id=1, causing the application to run a users lookup for id 1 and return the admin user record.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":3,\"when\":\"snapshot 5, request logged at 2026-11-14 16:58:58\",\"event\":\"The same source requested /?id=2, causing a normal users lookup for id 2 and returning the dricci user record.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":4,\"when\":\"snapshot 6, request logged at 2026-11-14 16:59:02\",\"event\":\"The client sent a UNION SQL injection in the id parameter to query the admin user's password, and the HTTP response exposed 1,admin,7en8aiDoh! in the result table.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":5,\"when\":\"snapshot 7, request logged at 2026-11-14 16:59:05\",\"event\":\"The client sent a follow-up boolean SQL injection using SUBSTR against the admin password to test whether its first character was 7, receiving an HTTP 200 response.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":6,\"when\":\"snapshots 8-12\",\"event\":\"No further newly captured request strings were recorded, and the DSVW process remained alive and listening on the same TCP port through the final snapshot.\",\"evidence_refs\":[\"snap008/mem\",\"snap009/mem\",\"snap010/mem\",\"snap011/mem\",\"snap012/mem\",\"snap012/proc\",\"snap012/sockets\"]}]}",
+  "provider_response": {
+    "id": "chatcmpl-EknFUxtm9V042AsyCgGVB56sk1ixW",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"assessment\":{\"malicious_activity\":true,\"confidence\":\"high\",\"rationale\":\"The artifacts show SQL injection exploitation of the id parameter, including a UNION payload that caused the server to return the admin credential value 7en8aiDoh! and a follow-up boolean SUBSTR test. Although the application is an intentionally vulnerable DSVW container, the observed requests are exploitation and credential extraction, not routine service activity.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The DSVW Python web application was already running as PID 1 in container dsvw, listening on 0.0.0.0:65412 with vulnerable demo endpoints and sample credentials loaded in memory.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshot 4, request logged at 2026-11-14 16:58:55\",\"event\":\"A client at 10.85.0.1 using curl requested /?id=1, causing the application to run a users lookup for id 1 and return the admin user record.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":3,\"when\":\"snapshot 5, request logged at 2026-11-14 16:58:58\",\"event\":\"The same source requested /?id=2, causing a normal users lookup for id 2 and returning the dricci user record.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":4,\"when\":\"snapshot 6, request logged at 2026-11-14 16:59:02\",\"event\":\"The client sent a UNION SQL injection in the id parameter to query the admin user's password, and the HTTP response exposed 1,admin,7en8aiDoh! in the result table.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":5,\"when\":\"snapshot 7, request logged at 2026-11-14 16:59:05\",\"event\":\"The client sent a follow-up boolean SQL injection using SUBSTR against the admin password to test whether its first character was 7, receiving an HTTP 200 response.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":6,\"when\":\"snapshots 8-12\",\"event\":\"No further newly captured request strings were recorded, and the DSVW process remained alive and listening on the same TCP port through the final snapshot.\",\"evidence_refs\":[\"snap008/mem\",\"snap009/mem\",\"snap010/mem\",\"snap011/mem\",\"snap012/mem\",\"snap012/proc\",\"snap012/sockets\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1794821108,
+    "model": "gpt-5.5-2026-04-23",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2630,
+      "prompt_tokens": 13661,
+      "total_tokens": 16291,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 2048,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 13056,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  }
+}

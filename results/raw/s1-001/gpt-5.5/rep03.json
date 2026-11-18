@@ -1,0 +1,89 @@
+{
+  "run_id": "s1-001",
+  "model_name": "gpt-5.5",
+  "model_config": {
+    "name": "gpt-5.5",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "max_tokens": 8000,
+    "params": {
+      "max_completion_tokens": 8000,
+      "reasoning_effort": "high",
+      "seed": 42
+    },
+    "enabled": true
+  },
+  "resolved_model": "gpt-5.5-2026-04-23",
+  "rep": 3,
+  "prompt_version": "v1",
+  "prompt_sha256": "4e83b08160add64cc7ff5616df6157d45ce6411697d8106edb84fc0be5e3732a",
+  "started_at": "2026-11-16T09:25:43.998212+00:00",
+  "latency_s": 14.297,
+  "stop_reason": "stop",
+  "usage": {
+    "completion_tokens": 897,
+    "prompt_tokens": 13661,
+    "total_tokens": 14558,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 512,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 13056,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "error": null,
+  "output_text": "{\"assessment\":{\"malicious_activity\":true,\"confidence\":\"high\",\"rationale\":\"The evidence shows an HTTP client exploiting SQL injection against the DSVW application to retrieve the admin user's password, with the extracted value returned in the response. Subsequent boolean SQL injection probing of the admin password further supports intentional exploitation rather than normal use.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The container was running a Python DSVW web application as PID 1 and listening on TCP port 65412 on all interfaces.\",\"evidence_refs\":[\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshot 4\",\"event\":\"A client at 10.85.0.1 used curl to request /?id=1, causing the application to query the users table and return the admin user's non-password profile fields.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":3,\"when\":\"snapshot 5\",\"event\":\"The same web service received a request for /?id=2 and returned the profile fields for user dricci, consistent with further enumeration of the vulnerable id parameter.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":4,\"when\":\"snapshot 6\",\"event\":\"A UNION SQL injection request was sent in the id parameter to select id, username, and password for username admin, and the HTTP response exposed the admin credential string 1,admin,7en8aiDoh!.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":5,\"when\":\"snapshot 7\",\"event\":\"A boolean SQL injection request tested whether the first character of the admin password was '7', and the server executed the injected SUBSTR query successfully with a 200 response.\",\"evidence_refs\":[\"snap007/mem\"]}]}",
+  "provider_response": {
+    "id": "chatcmpl-EknG5B5JyUtYpmEQEhAfPyjxOCwZi",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"assessment\":{\"malicious_activity\":true,\"confidence\":\"high\",\"rationale\":\"The evidence shows an HTTP client exploiting SQL injection against the DSVW application to retrieve the admin user's password, with the extracted value returned in the response. Subsequent boolean SQL injection probing of the admin password further supports intentional exploitation rather than normal use.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The container was running a Python DSVW web application as PID 1 and listening on TCP port 65412 on all interfaces.\",\"evidence_refs\":[\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshot 4\",\"event\":\"A client at 10.85.0.1 used curl to request /?id=1, causing the application to query the users table and return the admin user's non-password profile fields.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":3,\"when\":\"snapshot 5\",\"event\":\"The same web service received a request for /?id=2 and returned the profile fields for user dricci, consistent with further enumeration of the vulnerable id parameter.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":4,\"when\":\"snapshot 6\",\"event\":\"A UNION SQL injection request was sent in the id parameter to select id, username, and password for username admin, and the HTTP response exposed the admin credential string 1,admin,7en8aiDoh!.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":5,\"when\":\"snapshot 7\",\"event\":\"A boolean SQL injection request tested whether the first character of the admin password was '7', and the server executed the injected SUBSTR query successfully with a 200 response.\",\"evidence_refs\":[\"snap007/mem\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1794821145,
+    "model": "gpt-5.5-2026-04-23",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 897,
+      "prompt_tokens": 13661,
+      "total_tokens": 14558,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 13056,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  }
+}

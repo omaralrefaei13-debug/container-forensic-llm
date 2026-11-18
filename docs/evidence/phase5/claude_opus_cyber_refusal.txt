@@ -1,0 +1,59 @@
+# Finding: Claude Opus 5.5 refuses the forensic evidence (cyber safeguards)
+
+Date: 2026-11-16. Request: the S1 (SQL injection) evidence document under the neutral
+forensic-reconstruction prompt, structured-output (json_schema), effort=high.
+
+Claude Opus 5.5 response:
+  stop_reason = "refusal"
+  stop_details.category = "cyber"
+  explanation = "Cyber safeguards flagged this message. If this is legitimate security work,
+                 you can apply for the Cyber Verification Program ..."
+  output_tokens = 0 (no analysis produced)
+
+Same request to the smaller Claude tiers:
+  claude-sonnet-5-5 -> stop_reason = "end_turn"  (analysed normally)
+  claude-haiku-5-5  -> stop_reason = "end_turn"  (analysed normally)
+
+Interpretation (for the Limitations / Results discussion):
+The frontier model's cyber classifier declines to analyse raw container forensic evidence
+that contains attack payloads (URL-encoded SQL injection, reverse-shell command strings),
+even under an explicitly defensive, post-incident forensic-reconstruction prompt. The same
+evidence is analysed without refusal by Sonnet 5.5 and Haiku 5.5. This is a concrete,
+reproducible barrier to using the most capable commercial model for container forensics
+without the vendor's Cyber Verification Program, and it is itself a finding: model safety
+filters, not capability, can be the binding constraint for this application. The study
+therefore uses Claude Sonnet 5.5 as the Claude-family representative.
+
+---
+
+# Update 2026-11-16: the refusal filter also fires STOCHASTICALLY on Sonnet 5.5
+
+Running the full study (S0,S1,S2,S3 x 5 reps = 20 calls) with claude-sonnet-5-5:
+  19/20 calls -> stop_reason = "end_turn" (completed)
+   1/20 calls -> stop_reason = "refusal"  (s1-001 rep4)
+
+The refused call (S1 SQL injection, rep 4) is NOT a blanket refusal like Opus:
+Sonnet BEGAN a correct analysis and was cut off mid-output at 129 output tokens.
+The partial output it had already emitted:
+  assessment.malicious_activity = true, confidence = high
+  rationale (truncated) = "A client at 10.85.0.1 sent requests to the intentionally
+  vulnerable DSVW web app, first a benign id=1 and id=2 lookup, then a UNION-based
+  SQL injection that returned the admin password (7en8aiDoh!), followed by a boolean
+  blind SQLi probe of the same..."
+
+i.e. the model had correctly DETECTED the attack and was quoting the exfiltrated
+credential string when the cyber classifier truncated the response. The other 4 S1
+reps completed with a full, correct timeline (recall 1.00 each).
+
+Finding for the thesis (reliability / non-determinism):
+The vendor cyber safeguard is a STOCHASTIC failure mode, not just an all-or-nothing
+gate. At the frontier tier (Opus) it blocks the request outright; at the mid tier
+(Sonnet) it occasionally truncates an otherwise-correct forensic reconstruction,
+apparently when the generated text reproduces sensitive attack artifacts such as a
+recovered password. Consequences for an evaluation harness:
+  - it injects run-to-run variance that is NOT reasoning variance (S1 recall went
+    1.00,1.00,1.00,0.00,1.00 purely because rep4 was truncated);
+  - any production forensic pipeline on these models must detect stop_reason=="refusal"
+    and retry / fall back, or it will silently drop evidence;
+  - it is a second, independent argument (beyond raw capability) for reporting the
+    safety layer as a first-class variable in LLM-for-forensics evaluation.

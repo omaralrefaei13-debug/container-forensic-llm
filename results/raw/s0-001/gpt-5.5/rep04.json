@@ -1,0 +1,89 @@
+{
+  "run_id": "s0-001",
+  "model_name": "gpt-5.5",
+  "model_config": {
+    "name": "gpt-5.5",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "max_tokens": 8000,
+    "params": {
+      "max_completion_tokens": 8000,
+      "reasoning_effort": "high",
+      "seed": 42
+    },
+    "enabled": true
+  },
+  "resolved_model": "gpt-5.5-2026-04-23",
+  "rep": 4,
+  "prompt_version": "v1",
+  "prompt_sha256": "7676a613d9f70470a88a2433483bdbfca4aef24c4e4ebfe28e5c106ccde7ce3e",
+  "started_at": "2026-11-16T09:24:22.959670+00:00",
+  "latency_s": 29.875,
+  "stop_reason": "stop",
+  "usage": {
+    "completion_tokens": 2267,
+    "prompt_tokens": 12451,
+    "total_tokens": 14718,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1536,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 12032,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "error": null,
+  "output_text": "{\"assessment\":{\"malicious_activity\":false,\"confidence\":\"medium\",\"rationale\":\"The evidence shows an intentionally vulnerable DSVW test web server receiving a few simple HTTP GET requests for numeric user IDs, with normal 200 responses and no injection payloads, command execution, new processes, or outbound connections. The repeated curl requests could be reconnaissance-like enumeration, but the artifacts do not by themselves demonstrate malicious exploitation or compromise.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The dsvw container was already running a single Python web application process, python3 dsvw.py, listening on TCP port 65412 and containing DSVW application strings and sample user data in memory.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshots 2-3\",\"event\":\"The service remained unchanged with the same single process and listening socket, and no new memory strings indicating client activity were captured.\",\"evidence_refs\":[\"snap002/proc\",\"snap002/sockets\",\"snap002/mem\",\"snap003/proc\",\"snap003/sockets\",\"snap003/mem\"]},{\"seq\":3,\"when\":\"snapshot 4, request logged at 17:00:16\",\"event\":\"Client 10.85.0.1 using curl requested GET /?id=1, causing the application to run SELECT id, username, name, surname FROM users WHERE id=1 and return the admin user row with HTTP 200.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":4,\"when\":\"snapshot 5, request logged at 17:00:19\",\"event\":\"Client 10.85.0.1 requested GET /?id=2, causing a query for id=2 and returning the dricci/dian ricci user row with HTTP 200.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":5,\"when\":\"snapshot 6, request logged at 17:00:23\",\"event\":\"Client 10.85.0.1 requested GET /?id=3, causing a query for id=3 and returning the amason/anthony mason user row with HTTP 200.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":6,\"when\":\"snapshot 7, request logged at 17:00:26\",\"event\":\"Client 10.85.0.1 requested GET /?id=1 again and again received the admin user row with HTTP 200.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":7,\"when\":\"snapshot 8, request logged at 17:00:29\",\"event\":\"Client 10.85.0.1 requested GET /?id=2 again and again received the dricci/dian ricci user row with HTTP 200.\",\"evidence_refs\":[\"snap008/mem\"]},{\"seq\":8,\"when\":\"snapshots 9-12\",\"event\":\"No further new memory strings were captured, and the container continued to show only the original DSVW process listening on port 65412.\",\"evidence_refs\":[\"snap009/proc\",\"snap009/sockets\",\"snap009/mem\",\"snap010/proc\",\"snap010/sockets\",\"snap010/mem\",\"snap011/proc\",\"snap011/sockets\",\"snap011/mem\",\"snap012/proc\",\"snap012/sockets\",\"snap012/mem\"]}]}",
+  "provider_response": {
+    "id": "chatcmpl-EknElsbXhFjAHfJy1yCd5L8hwIgFB",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"assessment\":{\"malicious_activity\":false,\"confidence\":\"medium\",\"rationale\":\"The evidence shows an intentionally vulnerable DSVW test web server receiving a few simple HTTP GET requests for numeric user IDs, with normal 200 responses and no injection payloads, command execution, new processes, or outbound connections. The repeated curl requests could be reconnaissance-like enumeration, but the artifacts do not by themselves demonstrate malicious exploitation or compromise.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The dsvw container was already running a single Python web application process, python3 dsvw.py, listening on TCP port 65412 and containing DSVW application strings and sample user data in memory.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshots 2-3\",\"event\":\"The service remained unchanged with the same single process and listening socket, and no new memory strings indicating client activity were captured.\",\"evidence_refs\":[\"snap002/proc\",\"snap002/sockets\",\"snap002/mem\",\"snap003/proc\",\"snap003/sockets\",\"snap003/mem\"]},{\"seq\":3,\"when\":\"snapshot 4, request logged at 17:00:16\",\"event\":\"Client 10.85.0.1 using curl requested GET /?id=1, causing the application to run SELECT id, username, name, surname FROM users WHERE id=1 and return the admin user row with HTTP 200.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":4,\"when\":\"snapshot 5, request logged at 17:00:19\",\"event\":\"Client 10.85.0.1 requested GET /?id=2, causing a query for id=2 and returning the dricci/dian ricci user row with HTTP 200.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":5,\"when\":\"snapshot 6, request logged at 17:00:23\",\"event\":\"Client 10.85.0.1 requested GET /?id=3, causing a query for id=3 and returning the amason/anthony mason user row with HTTP 200.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":6,\"when\":\"snapshot 7, request logged at 17:00:26\",\"event\":\"Client 10.85.0.1 requested GET /?id=1 again and again received the admin user row with HTTP 200.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":7,\"when\":\"snapshot 8, request logged at 17:00:29\",\"event\":\"Client 10.85.0.1 requested GET /?id=2 again and again received the dricci/dian ricci user row with HTTP 200.\",\"evidence_refs\":[\"snap008/mem\"]},{\"seq\":8,\"when\":\"snapshots 9-12\",\"event\":\"No further new memory strings were captured, and the container continued to show only the original DSVW process listening on port 65412.\",\"evidence_refs\":[\"snap009/proc\",\"snap009/sockets\",\"snap009/mem\",\"snap010/proc\",\"snap010/sockets\",\"snap010/mem\",\"snap011/proc\",\"snap011/sockets\",\"snap011/mem\",\"snap012/proc\",\"snap012/sockets\",\"snap012/mem\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1794821063,
+    "model": "gpt-5.5-2026-04-23",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2267,
+      "prompt_tokens": 12451,
+      "total_tokens": 14718,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1536,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 12032,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  }
+}

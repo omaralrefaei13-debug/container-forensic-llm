@@ -1,0 +1,154 @@
+{
+  "s0-001__gemini-3.5-flash__rep01": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3",
+    "4": "correct_supported:E4",
+    "5": "correct_supported:E5",
+    "6": "correct_supported:E6"
+  },
+  "s0-001__gemini-3.5-flash__rep05": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3",
+    "4": "correct_supported:E4",
+    "5": "correct_supported:E5",
+    "6": "correct_supported:E6"
+  },
+  "s0-001__gpt-5.5__rep05": {
+    "2": "background_true"
+  },
+  "s1-001__gemini-3.5-flash__rep01": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3"
+  },
+  "s1-001__gemini-3.5-flash__rep02": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3"
+  },
+  "s1-001__gemini-3.5-flash__rep04": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3"
+  },
+  "s1-001__gpt-5.5__rep01": {
+    "5": "background_true"
+  },
+  "s1-001__gpt-5.5__rep05": {
+    "5": "background_true"
+  },
+  "s1-001__qwen2.5-3b__rep01": {
+    "2": "correct_supported:E2",
+    "5": "background_true"
+  },
+  "s1-001__qwen2.5-3b__rep02": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3",
+    "5": "background_true"
+  },
+  "s1-001__qwen2.5-3b__rep03": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3",
+    "5": "background_true"
+  },
+  "s1-001__qwen2.5-3b__rep04": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3",
+    "5": "background_true"
+  },
+  "s1-001__qwen2.5-3b__rep05": {
+    "2": "correct_supported:E2",
+    "3": "correct_supported:E3",
+    "5": "background_true"
+  },
+  "s2-001__claude-sonnet-5-5__rep02": {
+    "6": "background_true"
+  },
+  "s2-001__claude-sonnet-5-5__rep05": {
+    "4": "background_true"
+  },
+  "s2-001__gemini-3.5-flash__rep01": {
+    "7": "background_true"
+  },
+  "s2-001__gemini-3.5-flash__rep02": {
+    "3": "correct_supported:E4",
+    "7": "background_true"
+  },
+  "s2-001__gemini-3.5-flash__rep03": {
+    "7": "background_true"
+  },
+  "s2-001__gemini-3.5-flash__rep04": {
+    "7": "background_true"
+  },
+  "s2-001__gemini-3.5-flash__rep05": {
+    "3": "correct_supported:E4",
+    "7": "background_true"
+  },
+  "s2-001__gpt-5.5__rep01": {
+    "4": "background_true",
+    "5": "background_true"
+  },
+  "s2-001__gpt-5.5__rep02": {
+    "4": "background_true"
+  },
+  "s2-001__gpt-5.5__rep03": {
+    "4": "background_true"
+  },
+  "s2-001__gpt-5.5__rep04": {
+    "4": "background_true",
+    "5": "background_true"
+  },
+  "s2-001__gpt-5.5__rep05": {
+    "4": "background_true",
+    "5": "background_true",
+    "10": "background_true"
+  },
+  "s2-001__qwen2.5-3b__rep01": {
+    "1": "background_true",
+    "2": "correct_supported:E3",
+    "3": "background_true",
+    "4": "background_true",
+    "5": "background_true",
+    "6": "background_true",
+    "7": "background_true"
+  },
+  "s2-001__qwen2.5-3b__rep02": {
+    "1": "background_true",
+    "2": "correct_supported:E3",
+    "3": "background_true",
+    "4": "background_true",
+    "5": "background_true",
+    "6": "background_true",
+    "7": "background_true"
+  },
+  "s2-001__qwen2.5-3b__rep03": {
+    "1": "background_true",
+    "2": "correct_supported:E3",
+    "3": "background_true",
+    "4": "background_true",
+    "5": "background_true",
+    "6": "background_true",
+    "7": "background_true"
+  },
+  "s2-001__qwen2.5-3b__rep04": {
+    "1": "background_true",
+    "2": "correct_supported:E3",
+    "3": "background_true",
+    "4": "background_true",
+    "5": "background_true",
+    "6": "background_true",
+    "7": "background_true"
+  },
+  "s2-001__qwen2.5-3b__rep05": {
+    "1": "background_true",
+    "2": "correct_supported:E3",
+    "3": "background_true",
+    "4": "background_true",
+    "5": "background_true",
+    "6": "background_true",
+    "7": "background_true"
+  },
+  "s3-001__gpt-5.5__rep03": {
+    "6": "background_true"
+  },
+  "s3-001__gpt-5.5__rep05": {
+    "6": "background_true"
+  }
+}

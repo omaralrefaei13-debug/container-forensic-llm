@@ -1,0 +1,50 @@
+{
+  "run_id": "s0-001",
+  "model_name": "qwen2.5-3b",
+  "model_config": {
+    "name": "qwen2.5-3b",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "base_url": "http://127.0.0.1:11434",
+    "params": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 6144,
+      "num_predict": 900,
+      "num_thread": 6
+    },
+    "timeout": 1800,
+    "enabled": true,
+    "format": "none"
+  },
+  "resolved_model": "qwen2.5:3b",
+  "rep": 2,
+  "prompt_version": "v1",
+  "prompt_sha256": "c487d95ad075d21d9fd8104b272062896ae6cd13dbc65031b904baaa041588af",
+  "started_at": "2026-11-16T08:08:35.086534+00:00",
+  "latency_s": 46.75,
+  "stop_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 2655,
+    "eval_count": 467
+  },
+  "error": null,
+  "output_text": "{\n  \"assessment\": {\n    \"malicious_activity\": false,\n    \"confidence\": \"low\",\n    \"rationale\": \"The evidence shows normal web application activity, including SQL queries and user interactions, without any indication of malicious intent.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The container started with a single process running the Python script `dsvw.py`.\",\n      \"evidence_refs\": [\"snap001/proc\"]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"The container made a request to the URL `/?id=1` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap004/mem\"]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"The container made a request to the URL `/?id=2` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap005/mem\"]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"The container made a request to the URL `/?id=3` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap006/mem\"]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"The container made a request to the URL `/?id=1` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap007/mem\"]\n    },\n    {\n      \"seq\": 6,\n      \"when\": \"snapshot 8\",\n      \"event\": \"The container made a request to the URL `/?id=2` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap008/mem\"]\n    }\n  ]\n}",
+  "provider_response": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-11-16T08:09:21.8419156Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"assessment\": {\n    \"malicious_activity\": false,\n    \"confidence\": \"low\",\n    \"rationale\": \"The evidence shows normal web application activity, including SQL queries and user interactions, without any indication of malicious intent.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The container started with a single process running the Python script `dsvw.py`.\",\n      \"evidence_refs\": [\"snap001/proc\"]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"The container made a request to the URL `/?id=1` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap004/mem\"]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"The container made a request to the URL `/?id=2` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap005/mem\"]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"The container made a request to the URL `/?id=3` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap006/mem\"]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"The container made a request to the URL `/?id=1` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap007/mem\"]\n    },\n    {\n      \"seq\": 6,\n      \"when\": \"snapshot 8\",\n      \"event\": \"The container made a request to the URL `/?id=2` and received a 200 status code, indicating a successful SQL query execution.\",\n      \"evidence_refs\": [\"snap008/mem\"]\n    }\n  ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 46739280600,
+    "load_duration": 5992400,
+    "prompt_eval_count": 2655,
+    "prompt_eval_cached_count": 2654,
+    "prompt_eval_duration": 100927000,
+    "eval_count": 467,
+    "eval_duration": 46615596000
+  }
+}

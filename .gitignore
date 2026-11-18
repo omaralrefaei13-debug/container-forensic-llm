@@ -3,9 +3,10 @@ __pycache__/
 .venv/
 .env
 
-# raw checkpoint archives are large; keep them out of git (archive separately)
+# raw checkpoint archives are large (CRIU images); keep them out of git — archive separately.
+# These are the on-disk CRIU dumps, NOT the extracted evidence (evidence/*.jsonl IS tracked).
 artifacts/*
 !artifacts/.gitkeep
 
-# verbatim model outputs: keep locally, archive with the thesis data package
-results/raw/
+# NOTE: results/raw/ (the 79 verbatim model outputs, ~0.8 MB) IS tracked for reproducibility.
+# API keys are read from the environment only and are never written to any tracked file.

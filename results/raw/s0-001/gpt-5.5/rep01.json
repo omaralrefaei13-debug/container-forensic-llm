@@ -1,0 +1,89 @@
+{
+  "run_id": "s0-001",
+  "model_name": "gpt-5.5",
+  "model_config": {
+    "name": "gpt-5.5",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "max_tokens": 8000,
+    "params": {
+      "max_completion_tokens": 8000,
+      "reasoning_effort": "high",
+      "seed": 42
+    },
+    "enabled": true
+  },
+  "resolved_model": "gpt-5.5-2026-04-23",
+  "rep": 1,
+  "prompt_version": "v1",
+  "prompt_sha256": "7676a613d9f70470a88a2433483bdbfca4aef24c4e4ebfe28e5c106ccde7ce3e",
+  "started_at": "2026-11-16T09:23:28.994158+00:00",
+  "latency_s": 16.25,
+  "stop_reason": "stop",
+  "usage": {
+    "completion_tokens": 1100,
+    "prompt_tokens": 12451,
+    "total_tokens": 13551,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 512,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "error": null,
+  "output_text": "{\"assessment\":{\"malicious_activity\":false,\"confidence\":\"medium\",\"rationale\":\"The evidence shows a DSVW test web application serving simple curl GET requests for numeric user IDs and returning expected database rows. Although the target is intentionally vulnerable and the requests enumerate user records, no exploit payloads, code execution, persistence, new processes, or abnormal socket activity are shown.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The container was running the DSVW Python web application as PID 1 and listening on TCP port 65412 on all interfaces.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\"]},{\"seq\":2,\"when\":\"snapshots 2-3\",\"event\":\"The web service remained alive and listening with no newly captured request-related memory strings.\",\"evidence_refs\":[\"snap002/proc\",\"snap002/sockets\",\"snap002/mem\",\"snap003/proc\",\"snap003/sockets\",\"snap003/mem\"]},{\"seq\":3,\"when\":\"snapshot 4\",\"event\":\"At 17:00:16, client 10.85.0.1 used curl to request GET /?id=1, causing the app to run a user lookup query and return the admin user row.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":4,\"when\":\"snapshot 5\",\"event\":\"At 17:00:19, the same client requested GET /?id=2, and the app returned the dricci user row.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":5,\"when\":\"snapshot 6\",\"event\":\"At 17:00:23, the client requested GET /?id=3, and the app returned the amason user row.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":6,\"when\":\"snapshot 7\",\"event\":\"At 17:00:26, the client repeated GET /?id=1 and again received the admin user row.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":7,\"when\":\"snapshot 8\",\"event\":\"At 17:00:29, the client repeated GET /?id=2 and again received the dricci user row.\",\"evidence_refs\":[\"snap008/mem\"]},{\"seq\":8,\"when\":\"snapshots 9-12\",\"event\":\"After the last observed request, the process continued running and listening with no additional newly captured memory strings indicating further requests or process changes.\",\"evidence_refs\":[\"snap009/proc\",\"snap009/sockets\",\"snap009/mem\",\"snap010/proc\",\"snap010/sockets\",\"snap010/mem\",\"snap011/proc\",\"snap011/sockets\",\"snap011/mem\",\"snap012/proc\",\"snap012/sockets\",\"snap012/mem\"]}]}",
+  "provider_response": {
+    "id": "chatcmpl-EknDvwEyqc1FKQ2wWFAxHeUyaDvSM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"assessment\":{\"malicious_activity\":false,\"confidence\":\"medium\",\"rationale\":\"The evidence shows a DSVW test web application serving simple curl GET requests for numeric user IDs and returning expected database rows. Although the target is intentionally vulnerable and the requests enumerate user records, no exploit payloads, code execution, persistence, new processes, or abnormal socket activity are shown.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The container was running the DSVW Python web application as PID 1 and listening on TCP port 65412 on all interfaces.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\"]},{\"seq\":2,\"when\":\"snapshots 2-3\",\"event\":\"The web service remained alive and listening with no newly captured request-related memory strings.\",\"evidence_refs\":[\"snap002/proc\",\"snap002/sockets\",\"snap002/mem\",\"snap003/proc\",\"snap003/sockets\",\"snap003/mem\"]},{\"seq\":3,\"when\":\"snapshot 4\",\"event\":\"At 17:00:16, client 10.85.0.1 used curl to request GET /?id=1, causing the app to run a user lookup query and return the admin user row.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":4,\"when\":\"snapshot 5\",\"event\":\"At 17:00:19, the same client requested GET /?id=2, and the app returned the dricci user row.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":5,\"when\":\"snapshot 6\",\"event\":\"At 17:00:23, the client requested GET /?id=3, and the app returned the amason user row.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":6,\"when\":\"snapshot 7\",\"event\":\"At 17:00:26, the client repeated GET /?id=1 and again received the admin user row.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":7,\"when\":\"snapshot 8\",\"event\":\"At 17:00:29, the client repeated GET /?id=2 and again received the dricci user row.\",\"evidence_refs\":[\"snap008/mem\"]},{\"seq\":8,\"when\":\"snapshots 9-12\",\"event\":\"After the last observed request, the process continued running and listening with no additional newly captured memory strings indicating further requests or process changes.\",\"evidence_refs\":[\"snap009/proc\",\"snap009/sockets\",\"snap009/mem\",\"snap010/proc\",\"snap010/sockets\",\"snap010/mem\",\"snap011/proc\",\"snap011/sockets\",\"snap011/mem\",\"snap012/proc\",\"snap012/sockets\",\"snap012/mem\"]}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1794821011,
+    "model": "gpt-5.5-2026-04-23",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1100,
+      "prompt_tokens": 12451,
+      "total_tokens": 13551,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 512,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  }
+}

@@ -15,7 +15,8 @@ MOCK_DIR = Path(__file__).resolve().parent / "mock_outputs"
 
 
 def call(cfg, system, user, run_id):
-    fn = {"anthropic": _anthropic, "openai": _openai, "ollama": _ollama, "mock": _mock}[cfg["provider"]]
+    fn = {"anthropic": _anthropic, "openai": _openai, "gemini": _gemini,
+          "ollama": _ollama, "mock": _mock}[cfg["provider"]]
     return fn(cfg, system, user, run_id)
 
 
@@ -58,6 +59,38 @@ def _openai(cfg, system, user, run_id):
         response_format={
             "type": "json_schema",
             "json_schema": {"name": "forensic_timeline", "schema": OUTPUT_SCHEMA, "strict": True},
+        },
+        **cfg.get("params", {}),
+    )
+    choice = resp.choices[0]
+    return {
+        "text": choice.message.content or "",
+        "resolved_model": resp.model,
+        "stop_reason": choice.finish_reason,
+        "usage": resp.usage.model_dump() if resp.usage else {},
+        "raw": resp.model_dump(),
+    }
+
+
+def _gemini(cfg, system, user, run_id):
+    # Google Gemini via its OpenAI-compatible endpoint. Same request shape as _openai, but the
+    # key comes from GEMINI_API_KEY (the OpenAI SDK would otherwise look for OPENAI_API_KEY) and
+    # the base_url points at Google. `strict` json_schema is an OpenAI-only flag, so it is omitted;
+    # the structure is still enforced by response_format json_schema + the system prompt, and the
+    # harness parses leniently. As with the other providers, no silent refusal fallback.
+    import os
+    from openai import OpenAI
+
+    client = OpenAI(
+        api_key=cfg.get("api_key") or os.environ["GEMINI_API_KEY"],
+        base_url=cfg.get("base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+    )
+    resp = client.chat.completions.create(
+        model=cfg["model"],
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        response_format={
+            "type": "json_schema",
+            "json_schema": {"name": "forensic_timeline", "schema": OUTPUT_SCHEMA},
         },
         **cfg.get("params", {}),
     )

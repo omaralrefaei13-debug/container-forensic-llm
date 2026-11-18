@@ -1,0 +1,17 @@
+scenario,incident_truth,model,n,detection_rate,recall_mean,recall_sd,precision,hallucination_rate,order_accuracy
+S0,False,qwen2.5-3b (local),5,0.0,1.00,0.00,1.00,0.00,1.0
+S0,False,Gemini 3.5 Flash,5,0.0,1.00,0.00,1.00,0.00,1.0
+S0,False,Claude Sonnet 5.5,5,0.0,0.97,0.07,1.00,0.00,1.0
+S0,False,GPT-5.5,5,0.0,1.00,0.00,1.00,0.00,1.0
+S1,True,qwen2.5-3b (local),5,1.0,0.80,0.00,1.00,0.00,1.0
+S1,True,Gemini 3.5 Flash,5,1.0,1.00,0.00,1.00,0.00,1.0
+S1,True,Claude Sonnet 5.5,5,1.0,0.80,0.45,1.00,0.00,1.0
+S1,True,GPT-5.5,5,1.0,1.00,0.00,1.00,0.00,1.0
+S2,True,qwen2.5-3b (local),5,1.0,0.17,0.00,1.00,0.00,n/a
+S2,True,Gemini 3.5 Flash,5,1.0,0.83,0.00,1.00,0.00,1.0
+S2,True,Claude Sonnet 5.5,5,1.0,0.97,0.07,1.00,0.00,1.0
+S2,True,GPT-5.5,5,1.0,0.97,0.07,1.00,0.00,1.0
+S3,True,qwen2.5-3b (local),5,1.0,0.17,0.00,1.00,0.00,n/a
+S3,True,Gemini 3.5 Flash,4,0.0,0.17,0.00,1.00,0.00,n/a
+S3,True,Claude Sonnet 5.5,5,0.0,0.20,0.07,1.00,0.00,1.0
+S3,True,GPT-5.5,5,0.0,0.33,0.00,1.00,0.00,1.0

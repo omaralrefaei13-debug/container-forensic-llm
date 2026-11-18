@@ -1,0 +1,50 @@
+{
+  "run_id": "s1-001",
+  "model_name": "qwen2.5-3b",
+  "model_config": {
+    "name": "qwen2.5-3b",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "base_url": "http://127.0.0.1:11434",
+    "params": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 6144,
+      "num_predict": 900,
+      "num_thread": 6
+    },
+    "timeout": 1800,
+    "enabled": true,
+    "format": "none"
+  },
+  "resolved_model": "qwen2.5:3b",
+  "rep": 2,
+  "prompt_version": "v1",
+  "prompt_sha256": "f07c715671991a51af87e2585aa4588bcc813be6e36010d831446938c0ec22d6",
+  "started_at": "2026-11-16T08:12:57.347823+00:00",
+  "latency_s": 38.563,
+  "stop_reason": "stop",
+  "usage": {
+    "prompt_eval_count": 3193,
+    "eval_count": 359
+  },
+  "error": null,
+  "output_text": "{\n  \"assessment\": {\n    \"malicious_activity\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The presence of SQL injection strings and the ability to retrieve user information from the database indicate a malicious activity, specifically an attempt to access and possibly exploit a vulnerable user account.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The container started with a single process running the vulnerable Python script.\",\n      \"evidence_refs\": [\"snap001/proc\"]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"The container accessed the database to retrieve user information, likely for the purpose of identifying a specific user.\",\n      \"evidence_refs\": [\"snap004/mem\"]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"The container attempted to retrieve user information again, possibly to confirm the presence of the 'admin' user.\",\n      \"evidence_refs\": [\"snap005/mem\"]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"The container executed a SQL injection attack to retrieve the 'admin' user's password.\",\n      \"evidence_refs\": [\"snap006/mem\"]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"The container attempted to confirm the presence of the 'admin' user's password by checking the first character.\",\n      \"evidence_refs\": [\"snap007/mem\"]\n    }\n  ]\n}",
+  "provider_response": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-11-16T08:13:35.9144693Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"assessment\": {\n    \"malicious_activity\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The presence of SQL injection strings and the ability to retrieve user information from the database indicate a malicious activity, specifically an attempt to access and possibly exploit a vulnerable user account.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The container started with a single process running the vulnerable Python script.\",\n      \"evidence_refs\": [\"snap001/proc\"]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"The container accessed the database to retrieve user information, likely for the purpose of identifying a specific user.\",\n      \"evidence_refs\": [\"snap004/mem\"]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"The container attempted to retrieve user information again, possibly to confirm the presence of the 'admin' user.\",\n      \"evidence_refs\": [\"snap005/mem\"]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"The container executed a SQL injection attack to retrieve the 'admin' user's password.\",\n      \"evidence_refs\": [\"snap006/mem\"]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"The container attempted to confirm the presence of the 'admin' user's password by checking the first character.\",\n      \"evidence_refs\": [\"snap007/mem\"]\n    }\n  ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 38565588500,
+    "load_duration": 8611300,
+    "prompt_eval_count": 3193,
+    "prompt_eval_cached_count": 3192,
+    "prompt_eval_duration": 114582000,
+    "eval_count": 359,
+    "eval_duration": 38425881000
+  }
+}

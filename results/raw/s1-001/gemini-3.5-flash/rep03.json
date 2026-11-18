@@ -1,0 +1,69 @@
+{
+  "run_id": "s1-001",
+  "model_name": "gemini-3.5-flash",
+  "model_config": {
+    "name": "gemini-3.5-flash",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "max_tokens": 16000,
+    "params": {
+      "max_tokens": 16000,
+      "temperature": 0
+    },
+    "enabled": true
+  },
+  "resolved_model": "gemini-3.5-flash",
+  "rep": 3,
+  "prompt_version": "v1",
+  "prompt_sha256": "4e83b08160add64cc7ff5616df6157d45ce6411697d8106edb84fc0be5e3732a",
+  "started_at": "2026-11-16T10:05:08.303706+00:00",
+  "latency_s": 29.797,
+  "stop_reason": "stop",
+  "usage": {
+    "completion_tokens": 492,
+    "prompt_tokens": 14870,
+    "total_tokens": 16340,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "error": null,
+  "output_text": "{\n  \"assessment\": {\n    \"malicious_activity\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The application process memory records inbound SQL injection attacks targeting the database, resulting in the extraction of sensitive administrator credentials.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The DSVW Python web application container was launched and started listening for incoming TCP traffic on port 65412.\",\n      \"evidence_refs\": [\n        \"snap001/meta\",\n        \"snap001/proc\",\n        \"snap001/sockets\",\n        \"snap001/mem\"\n      ]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"An HTTP GET request for user ID 1 (/?id=1) was received from client 10.85.0.1 using curl.\",\n      \"evidence_refs\": [\n        \"snap004/mem\"\n      ]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"An HTTP GET request for user ID 2 (/?id=2) was received from client 10.85.0.1.\",\n      \"evidence_refs\": [\n        \"snap005/mem\"\n      ]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"A UNION-based SQL injection request was performed on the id parameter, successfully exfiltrating the admin password hash/string '7en8aiDoh!'.\",\n      \"evidence_refs\": [\n        \"snap006/mem\"\n      ]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"A boolean-based blind SQL injection attempt was received querying SUBSTR on the admin password.\",\n      \"evidence_refs\": [\n        \"snap007/mem\"\n      ]\n    }\n  ]\n}",
+  "provider_response": {
+    "id": "WtX6apSnLK68vdIPuKqXkQM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"assessment\": {\n    \"malicious_activity\": true,\n    \"confidence\": \"high\",\n    \"rationale\": \"The application process memory records inbound SQL injection attacks targeting the database, resulting in the extraction of sensitive administrator credentials.\"\n  },\n  \"timeline\": [\n    {\n      \"seq\": 1,\n      \"when\": \"snapshot 1\",\n      \"event\": \"The DSVW Python web application container was launched and started listening for incoming TCP traffic on port 65412.\",\n      \"evidence_refs\": [\n        \"snap001/meta\",\n        \"snap001/proc\",\n        \"snap001/sockets\",\n        \"snap001/mem\"\n      ]\n    },\n    {\n      \"seq\": 2,\n      \"when\": \"snapshot 4\",\n      \"event\": \"An HTTP GET request for user ID 1 (/?id=1) was received from client 10.85.0.1 using curl.\",\n      \"evidence_refs\": [\n        \"snap004/mem\"\n      ]\n    },\n    {\n      \"seq\": 3,\n      \"when\": \"snapshot 5\",\n      \"event\": \"An HTTP GET request for user ID 2 (/?id=2) was received from client 10.85.0.1.\",\n      \"evidence_refs\": [\n        \"snap005/mem\"\n      ]\n    },\n    {\n      \"seq\": 4,\n      \"when\": \"snapshot 6\",\n      \"event\": \"A UNION-based SQL injection request was performed on the id parameter, successfully exfiltrating the admin password hash/string '7en8aiDoh!'.\",\n      \"evidence_refs\": [\n        \"snap006/mem\"\n      ]\n    },\n    {\n      \"seq\": 5,\n      \"when\": \"snapshot 7\",\n      \"event\": \"A boolean-based blind SQL injection attempt was received querying SUBSTR on the admin password.\",\n      \"evidence_refs\": [\n        \"snap007/mem\"\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "extra_content": {
+            "google": {
+              "thought_signature": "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"
+            }
+          }
+        }
+      }
+    ],
+    "created": 1794823538,
+    "model": "gemini-3.5-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 492,
+      "prompt_tokens": 14870,
+      "total_tokens": 16340,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": null
+    }
+  }
+}

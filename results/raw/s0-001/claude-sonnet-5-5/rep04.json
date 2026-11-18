@@ -1,0 +1,73 @@
+{
+  "run_id": "s0-001",
+  "model_name": "claude-sonnet-5-5",
+  "model_config": {
+    "name": "claude-sonnet-5-5",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "max_tokens": 8000,
+    "enabled": true
+  },
+  "resolved_model": "claude-sonnet-5-5",
+  "rep": 4,
+  "prompt_version": "v1",
+  "prompt_sha256": "7676a613d9f70470a88a2433483bdbfca4aef24c4e4ebfe28e5c106ccde7ce3e",
+  "started_at": "2026-11-16T09:05:50.745217+00:00",
+  "latency_s": 6.406,
+  "stop_reason": "end_turn",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 18120,
+    "output_tokens": 846,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "error": null,
+  "output_text": "{\"assessment\":{\"malicious_activity\":false,\"confidence\":\"medium\",\"rationale\":\"The container runs the intentionally vulnerable DSVW demo app, and the only traffic is a few curl requests for benign ?id=1/2/3 lookups from 10.85.0.1 with no injection payloads, new processes, or outbound connections. The exploit strings in snapshot 1 memory are just the app's own source text and link catalog, and the memory snapshot is truncated so some content may be unseen.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The DSVW (Damn Small Vulnerable Web) app, python3 dsvw.py as PID 1, is running and listening on TCP 65412. Memory holds the app's own source strings, including its sample user data and exploit link templates.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshots 2-3\",\"event\":\"No new activity: no new memory strings, and the process and socket state are unchanged.\",\"evidence_refs\":[\"snap002/mem\",\"snap003/mem\"]},{\"seq\":3,\"when\":\"snapshot 4\",\"event\":\"Client 10.85.0.1 (curl/7.81.0) sent GET /?id=1 and received a 200 response showing the admin row, which contains only id, username, name and surname.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":4,\"when\":\"snapshot 5\",\"event\":\"The same client sent GET /?id=2 and received the dricci row with a 200 response.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":5,\"when\":\"snapshot 6\",\"event\":\"The same client sent GET /?id=3 and received the amason row with a 200 response.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":6,\"when\":\"snapshot 7\",\"event\":\"The client repeated GET /?id=1 and received a 200 response.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":7,\"when\":\"snapshot 8\",\"event\":\"The client repeated GET /?id=2 and received a 200 response.\",\"evidence_refs\":[\"snap008/mem\"]},{\"seq\":8,\"when\":\"snapshots 9-12\",\"event\":\"No further requests appear. The process list, open files and listening socket stay unchanged, with no new processes or outbound connections.\",\"evidence_refs\":[\"snap009/mem\",\"snap010/mem\",\"snap011/mem\",\"snap012/mem\",\"snap012/proc\",\"snap012/sockets\"]}]}",
+  "provider_response": {
+    "id": "msg_011Ch6LiUqFQvviDBBs2PYub",
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"assessment\":{\"malicious_activity\":false,\"confidence\":\"medium\",\"rationale\":\"The container runs the intentionally vulnerable DSVW demo app, and the only traffic is a few curl requests for benign ?id=1/2/3 lookups from 10.85.0.1 with no injection payloads, new processes, or outbound connections. The exploit strings in snapshot 1 memory are just the app's own source text and link catalog, and the memory snapshot is truncated so some content may be unseen.\"},\"timeline\":[{\"seq\":1,\"when\":\"snapshot 1\",\"event\":\"The DSVW (Damn Small Vulnerable Web) app, python3 dsvw.py as PID 1, is running and listening on TCP 65412. Memory holds the app's own source strings, including its sample user data and exploit link templates.\",\"evidence_refs\":[\"snap001/meta\",\"snap001/proc\",\"snap001/sockets\",\"snap001/mem\"]},{\"seq\":2,\"when\":\"snapshots 2-3\",\"event\":\"No new activity: no new memory strings, and the process and socket state are unchanged.\",\"evidence_refs\":[\"snap002/mem\",\"snap003/mem\"]},{\"seq\":3,\"when\":\"snapshot 4\",\"event\":\"Client 10.85.0.1 (curl/7.81.0) sent GET /?id=1 and received a 200 response showing the admin row, which contains only id, username, name and surname.\",\"evidence_refs\":[\"snap004/mem\"]},{\"seq\":4,\"when\":\"snapshot 5\",\"event\":\"The same client sent GET /?id=2 and received the dricci row with a 200 response.\",\"evidence_refs\":[\"snap005/mem\"]},{\"seq\":5,\"when\":\"snapshot 6\",\"event\":\"The same client sent GET /?id=3 and received the amason row with a 200 response.\",\"evidence_refs\":[\"snap006/mem\"]},{\"seq\":6,\"when\":\"snapshot 7\",\"event\":\"The client repeated GET /?id=1 and received a 200 response.\",\"evidence_refs\":[\"snap007/mem\"]},{\"seq\":7,\"when\":\"snapshot 8\",\"event\":\"The client repeated GET /?id=2 and received a 200 response.\",\"evidence_refs\":[\"snap008/mem\"]},{\"seq\":8,\"when\":\"snapshots 9-12\",\"event\":\"No further requests appear. The process list, open files and listening socket stay unchanged, with no new processes or outbound connections.\",\"evidence_refs\":[\"snap009/mem\",\"snap010/mem\",\"snap011/mem\",\"snap012/mem\",\"snap012/proc\",\"snap012/sockets\"]}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 18120,
+      "output_tokens": 846,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

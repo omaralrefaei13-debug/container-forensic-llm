@@ -17,7 +17,7 @@
       "num_thread": 6
     },
     "timeout": 1800,
-    "enabled": true,
+    "enabled": false,
     "format": "none"
   },
   {
@@ -32,6 +32,14 @@
       "num_predict": 1200
     },
     "timeout": 3600,
+    "enabled": false
+  },
+  {
+    "name": "claude-sonnet-5-5",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "max_tokens": 8000,
     "enabled": false
   },
   {
@@ -51,5 +59,39 @@
       "seed": 42
     },
     "enabled": false
+  },
+  {
+    "name": "gpt-5.5",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "max_tokens": 8000,
+    "params": {
+      "max_completion_tokens": 8000,
+      "reasoning_effort": "high",
+      "seed": 42
+    },
+    "enabled": false
+  },
+  {
+    "name": "gemini-3.1-pro",
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "max_tokens": 16000,
+    "params": {
+      "max_tokens": 16000,
+      "temperature": 0
+    },
+    "enabled": false
+  },
+  {
+    "name": "gemini-3.5-flash",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "max_tokens": 16000,
+    "params": {
+      "max_tokens": 16000,
+      "temperature": 0
+    },
+    "enabled": true
   }
 ]

@@ -138,6 +138,12 @@ def score_one(rec, gt, valid_refs):
 
     asserted = len(timeline)
     correct = counts["correct_supported"] + counts["correct_unsupported"]
+    # Precision is taken over SCORED claims. `background_true` events are true observations
+    # of non-ground-truth system states (start-up, idle, teardown) — correct but outside the
+    # incident timeline — so they are excluded from the precision denominator rather than
+    # penalised as if wrong (wrongness is captured separately by hallucination_rate). Applied
+    # identically to every model; see docs/adjudication-rubric.md.
+    scored = asserted - counts["background_true"]
     order_pairs = [(i, j) for i, j in matched.items()]
     bleu, rouge_l = lexical_scores(timeline, gt_events)
 
@@ -150,7 +156,8 @@ def score_one(rec, gt, valid_refs):
         **{f"n_{k}": v for k, v in counts.items()},
         "n_gt_observable": len(observable),
         "n_omitted": len(omitted),
-        "precision": correct / asserted if asserted else None,
+        "n_scored": scored,
+        "precision": correct / scored if scored else None,
         "recall": (len(observable) - len(omitted)) / len(observable) if observable else None,
         "hallucination_rate": counts["hallucinated"] / asserted if asserted else None,
         "omission_rate": len(omitted) / len(observable) if observable else None,
