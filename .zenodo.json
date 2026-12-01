@@ -1,0 +1,29 @@
+{
+  "title": "container-forensic-llm: an isolated lab and LLM evaluation harness for container forensic timeline reconstruction",
+  "upload_type": "software",
+  "description": "Reproducible artifact for the study 'Evaluating Large Language Models for Interpreting Container Forensic Evidence: Measuring Accuracy and Hallucination in Incident Timeline Reconstruction' (submitted to Forensic Science International: Digital Investigation). Includes the single-node Kubernetes forensic-checkpointing lab, four incident scenarios (benign control, SQL injection, RCE/reverse shell, fileless persistence) with machine-recorded ground truth, neutral evidence extraction, the LLM evaluation harness, the verbatim model outputs, the scored data and adjudication worksheet, and the figures. All data are synthetic; no real credentials or personal data are included.",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Al-Refaei, Omar Hassan",
+      "orcid": "0009-0003-8010-620X",
+      "affiliation": "College of Computers and Information Technology, Taif University, Taif, Saudi Arabia"
+    },
+    {
+      "name": "Alshmrani, Sultan",
+      "affiliation": "College of Computers and Information Technology, Taif University, Taif, Saudi Arabia"
+    }
+  ],
+  "keywords": [
+    "digital forensics",
+    "container forensics",
+    "Kubernetes",
+    "CRIU",
+    "checkpoint-restore",
+    "large language models",
+    "incident timeline reconstruction",
+    "hallucination",
+    "evaluation"
+  ]
+}

@@ -55,6 +55,7 @@ adjudicate.py       pass 1: deterministic non-crediting labels for needs_review 
 adjudicate_manual.py pass 2: snapshot-ref -> ground-truth-id with no-double-count guard
 metrics.py          -> results/summary.csv (mean ± SD per scenario × model)
 figures.py          -> docs/figures/*.png + table_results.csv            (Phase 6)
+figure_rq3.py       -> docs/figures/fig6_rq3_overlap_vs_recall.png + table_rq3_overlap.csv
 build_report.py     -> docs/final-report.html + final-report-ar.html
 trim_evidence.py    evidence/ -> evidence/compact/ (for CPU-only local runs)
 ```
@@ -106,6 +107,13 @@ such. The `mock` provider replays canned outputs from `harness/mock_outputs/`.
 See [`docs/DATA-AVAILABILITY.md`](docs/DATA-AVAILABILITY.md). The verbatim model outputs
 (`results/raw/`, ≈ 0.8 MB) are included for inspection; the raw CRIU checkpoint archives
 (`artifacts/`) are large and archived separately with the thesis data package.
+
+## How to cite
+
+If you use this lab, harness or data, please cite the artifact (see [`CITATION.cff`](CITATION.cff))
+and the accompanying paper (under submission to *Forensic Science International: Digital
+Investigation*). The repository is archived with a permanent DOI on Zenodo; the DOI and the
+public repository URL are recorded in `CITATION.cff` and `.zenodo.json` once published.
 
 ## License
 

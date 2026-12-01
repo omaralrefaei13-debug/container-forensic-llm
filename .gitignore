@@ -10,3 +10,6 @@ artifacts/*
 
 # NOTE: results/raw/ (the 79 verbatim model outputs, ~0.8 MB) IS tracked for reproducibility.
 # API keys are read from the environment only and are never written to any tracked file.
+
+# Internal correspondence with the submission team — not part of the public artifact.
+docs/reviewer-reply.docx

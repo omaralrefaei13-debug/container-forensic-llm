@@ -1,0 +1,20 @@
+scenario,model,recall_mean,BLEU_mean,ROUGE_L_mean
+S0,Claude Sonnet 5.5,0.97,0.140,0.298
+S0,Gemini 3.5 Flash,1.00,0.065,0.321
+S0,GPT-5.5,1.00,0.119,0.327
+S0,qwen2.5-3b,1.00,0.119,0.230
+S1,Claude Sonnet 5.5,0.80,0.075,0.258
+S1,Gemini 3.5 Flash,1.00,0.062,0.368
+S1,GPT-5.5,1.00,0.126,0.378
+S1,qwen2.5-3b,0.80,0.011,0.193
+S2,Claude Sonnet 5.5,0.97,0.086,0.278
+S2,Gemini 3.5 Flash,0.83,0.088,0.385
+S2,GPT-5.5,0.97,0.072,0.307
+S2,qwen2.5-3b,0.17,0.024,0.265
+S3,Claude Sonnet 5.5,0.20,0.025,0.147
+S3,Gemini 3.5 Flash,0.17,0.012,0.085
+S3,GPT-5.5,0.33,0.022,0.141
+S3,qwen2.5-3b,0.17,0.005,0.110
+
+Pearson recall~BLEU,0.80,Pearson recall~ROUGE-L,0.78,
+Spearman recall~BLEU,0.72,Spearman recall~ROUGE-L,0.73,

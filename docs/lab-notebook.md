@@ -634,3 +634,19 @@ Numbers flagged provisional pending confirmation of the needs_review adjudicatio
 The thesis author reviewed the 32 credit-granting correct_supported decisions and confirmed
 the adjudication. "Provisional" caveats removed from both report versions; reported metrics
 are final. Final report regenerated (docs/final-report.html, docs/final-report-ar.html).
+
+## RQ3 empirical supplement — BLEU/ROUGE computed — 2026-11-16
+
+Installed sacrebleu 2.4.3 + rouge-score 0.1.2 (previously absent, so the harness had
+silently skipped lexical scores) and re-scored. BLEU/ROUGE now populated in results/summary.csv.
+harness/figure_rq3.py -> docs/figures/fig6_rq3_overlap_vs_recall.png + table_rq3_overlap.csv.
+Finding (honest): overlap metrics correlate MODERATELY with event-level recall
+(Pearson r=0.80 BLEU / 0.78 ROUGE-L; Spearman 0.72/0.73 over 16 cells) — so NOT "uncorrelated".
+But they are inadequate for forensic evaluation for three concrete reasons visible in the data:
+(1) they severely understate correct reconstructions — BLEU 0.065-0.14 and ROUGE 0.23-0.38 even
+at recall=1.00; (2) they invert model ranking in the discriminating scenario — in S2, GPT-5.5
+(recall 0.967) gets ROUGE 0.307 while Gemini (recall 0.833) gets ROUGE 0.385; (3) they are blind
+to the reliability dimension (hallucination 0.00 / precision 1.00) entirely. RQ3 answer reframed:
+overlap metrics partially track recall but cannot measure evidential support, so event-level
+metrics are necessary. Manuscript must NOT claim "no correlation"; must say "moderate correlation
+but inadequate for (1)-(3)". Also fix the self-contradictory sentence in thesis 6.4.

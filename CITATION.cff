@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "container-forensic-llm: an isolated lab and LLM evaluation harness for container forensic timeline reconstruction"
+abstract: >-
+  Reproducible artifact for the study "Evaluating Large Language Models for
+  Interpreting Container Forensic Evidence: Measuring Accuracy and Hallucination
+  in Incident Timeline Reconstruction." Contains the single-node Kubernetes
+  forensic-checkpointing lab, four incident scenarios with machine-recorded
+  ground truth, neutral evidence extraction, the LLM evaluation harness, the
+  verbatim model outputs, the scored data and adjudication worksheet, and the
+  figures.
+type: software
+authors:
+  - family-names: Al-Refaei
+    given-names: Omar Hassan
+    orcid: "https://orcid.org/0009-0003-8010-620X"
+    affiliation: "College of Computers and Information Technology, Taif University, Taif, Saudi Arabia"
+    email: s44780372@students.tu.edu.sa
+  - family-names: Alshmrani
+    given-names: Sultan
+    affiliation: "College of Computers and Information Technology, Taif University, Taif, Saudi Arabia"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-01"
+# Replace with the public repository URL and the archive DOI once published:
+repository-code: "https://github.com/OmarAlRefaei/container-forensic-llm"
+# doi: "10.5281/zenodo.XXXXXXX"
+keywords:
+  - digital forensics
+  - container forensics
+  - Kubernetes
+  - CRIU
+  - checkpoint-restore
+  - large language models
+  - incident timeline reconstruction
+  - hallucination
+  - evaluation
