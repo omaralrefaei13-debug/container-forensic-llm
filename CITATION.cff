@@ -22,8 +22,8 @@ authors:
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-01"
-# Replace with the public repository URL and the archive DOI once published:
-repository-code: "https://github.com/OmarAlRefaei/container-forensic-llm"
+repository-code: "https://github.com/omaralrefaei13-debug/container-forensic-llm"
+# Add the Zenodo archive DOI here once the repository is archived:
 # doi: "10.5281/zenodo.XXXXXXX"
 keywords:
   - digital forensics
