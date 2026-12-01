@@ -1,5 +1,7 @@
 # container-forensic-llm
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24723757.svg)](https://doi.org/10.5281/zenodo.24723757)
+
 MSc Cybersecurity research project (Taif University):
 **Evaluating Large Language Models for Interpreting Container Forensic Evidence — Measuring Accuracy and Hallucination in Incident Timeline Reconstruction.**
 
@@ -113,7 +115,9 @@ See [`docs/DATA-AVAILABILITY.md`](docs/DATA-AVAILABILITY.md). The verbatim model
 If you use this lab, harness or data, please cite the artifact (see [`CITATION.cff`](CITATION.cff))
 and the accompanying paper (under submission to *Forensic Science International: Digital
 Investigation*). The repository is archived with a permanent DOI on Zenodo; the DOI and the
-public repository URL are recorded in `CITATION.cff` and `.zenodo.json` once published.
+public repository URL are recorded in `CITATION.cff` and `.zenodo.json`.
+
+Archived release: **https://doi.org/10.5281/zenodo.24723757**
 
 ## License
 

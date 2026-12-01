@@ -23,8 +23,7 @@ license: MIT
 version: "1.0.0"
 date-released: "2026-12-01"
 repository-code: "https://github.com/omaralrefaei13-debug/container-forensic-llm"
-# Add the Zenodo archive DOI here once the repository is archived:
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.24723757"
 keywords:
   - digital forensics
   - container forensics
