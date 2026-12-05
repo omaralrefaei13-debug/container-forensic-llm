@@ -94,7 +94,9 @@ The lab itself (Phases 1–4) is built on an isolated Ubuntu 22.04 VM; see
 
 Scoring definitions, the evidence/ground-truth formats and the needs_review adjudication
 rule are documented in [`docs/data-formats.md`](docs/data-formats.md) and
-[`docs/adjudication-rubric.md`](docs/adjudication-rubric.md). The adjudication was reviewed
+[`docs/adjudication-rubric.md`](docs/adjudication-rubric.md). The prompt template hash and
+the per-run rendered-prompt SHA-256 values are in
+[`docs/prompt-hashes.md`](docs/prompt-hashes.md). The adjudication was reviewed
 and confirmed by the author; every per-event decision is recorded in
 [`results/adjudication_worksheet.csv`](results/adjudication_worksheet.csv).
 
